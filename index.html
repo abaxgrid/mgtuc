@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Maestría en Gerencia Tributaria</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@500;700;800&family=Red+Hat+Text:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+
+/* VOICE work: a degree proposal a faculty board and a partner program will read and check
+   IDEA a university prospectus page with the study plan laid out like a printed malla curricular
+   PICTURE the 5-term study plan grid, coloured by module, that opens each course's competencies
+   COLOUR oxford blue band, white panels, four module colours, magenta for the selected course
+   TYPE Red Hat Display 700 + Red Hat Text
+   LAYOUT laptop: title band with figures, then plan grid beside detail panel; phone: stacked */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#070f26);--ink:light-dark(#0b1f4b,#e8ecf7);--mut:light-dark(#4a5778,#a3adc9);--band:#0b1f4b;--panel:light-dark(#f3f5fb,#0f1c3d);--line:light-dark(#d5dbea,#243258);--acc:#e0115f;--acc2:light-dark(#fde7ef,#3a0f24);--tint:light-dark(#e6ebf7,#13224a);--m1:#0b1f4b;--m2:light-dark(#1d4fd8,#5b84f0);--m3:#2f8a63;--m4:#b8590c}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Red Hat Text",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Red Hat Display",system-ui,sans-serif;letter-spacing:-.02em;line-height:1.08;margin:0;text-wrap:balance}
+h1{font-size:clamp(32px,4.6vw,50px);font-weight:800}
+h2{font-size:clamp(24px,2.8vw,32px);font-weight:700;margin-bottom:12px}
+h3{font-size:18px;font-weight:700}
+p{margin:0 0 12px;max-width:72ch}
+a{color:var(--m2)}
+.band{padding-block:clamp(28px,4vw,56px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.alt{background:var(--panel)}
+.top{background:var(--band);color:#fff}
+.top p{color:#d3dbf2;font-size:17px}
+.top .lead{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:32px;align-items:end}
+.kicker{font-size:15px;color:#ffb3cf;margin-bottom:10px}
+.draft{display:inline-block;font-size:13px;font-weight:600;background:#ffb3cf;color:#0b1f4b;border-radius:6px;padding:3px 10px;margin-bottom:12px}
+.figs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:#2a3d70;border-radius:10px;overflow:hidden}
+.figs div{background:#10285e;padding:14px 16px}
+.figs b{display:block;font:700 clamp(24px,3vw,32px)/1.05 "Red Hat Display",sans-serif;white-space:nowrap}
+.figs span{font-size:14px;color:#c2cdee}
+.vbtn{display:inline-flex;align-items:center;gap:8px;margin-top:14px;min-height:44px;padding:0 16px;border-radius:8px;background:var(--acc);color:#fff;font-weight:700;font-size:15px;text-decoration:none}
+.vbtn:focus-visible{outline:3px solid #fff;outline-offset:2px}
+nav.scroll{display:flex;gap:6px;overflow-x:auto;padding:10px max(5vw,16px);border-bottom:1px solid var(--line);background:var(--bg);z-index:5}
+nav.scroll a{flex:none;text-decoration:none;color:var(--ink);font-size:15px;padding:8px 12px;border-radius:8px}
+nav.scroll a:hover,nav.scroll a:focus-visible{background:var(--tint);outline:none}
+nav.scroll a.v{color:var(--acc);font-weight:700}
+@media(min-width:900px){nav.scroll{position:sticky;top:0}}
+.planwrap{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:24px;align-items:start}
+.filters{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 14px}
+.chip{font:500 14px "Red Hat Text",sans-serif;min-height:40px;padding:6px 12px;border-radius:20px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;gap:8px}
+.chip i{width:12px;height:12px;border-radius:3px;display:inline-block}
+.chip[aria-pressed=true]{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink);font-weight:600}
+.chip:focus-visible,.uc:focus-visible,button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.intro{display:grid;grid-template-columns:auto repeat(4,minmax(0,1fr));gap:8px;align-items:stretch;margin-bottom:12px;font-size:14px}
+.intro .lb{font-weight:700;align-self:center;padding-right:4px}
+.intro div.x{border:1px dashed var(--line);border-radius:8px;padding:8px 10px;background:var(--bg)}
+.intro div.x b{display:block;font-size:13px;color:var(--mut);font-weight:600}
+.grid5{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+.col{background:var(--tint);border-radius:12px;padding:10px}
+.col h3{font-size:15px;margin-bottom:2px}
+.col .cu{font-size:13px;color:var(--mut);margin-bottom:8px}
+.uc{display:block;width:100%;text-align:left;font:500 14px/1.3 "Red Hat Text",sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-left:5px solid var(--c);border-radius:8px;padding:9px 10px;margin-bottom:8px;cursor:pointer;min-height:44px;transition:opacity .2s}
+.uc small{display:block;font-size:12.5px;color:var(--mut);margin-top:3px}
+.uc.on{border-color:var(--acc);box-shadow:inset 0 0 0 1px var(--acc);background:var(--acc2)}
+.uc.dim{opacity:.3}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:20px}
+@media(min-width:900px){.panel{position:sticky;top:76px}}
+.panel h3{font-size:22px;margin:4px 0 8px}
+.panel ul{margin:6px 0 0;padding-left:20px;font-size:15px}
+.panel dt{font-size:13px;color:var(--mut);margin-top:12px}
+.panel dd{margin:2px 0 0}
+.tag{display:inline-block;font-size:13px;padding:3px 8px;border-radius:12px;background:var(--tint);margin:2px 4px 2px 0}
+.note{font-size:14px;color:var(--mut)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.card{border:1px solid var(--line);border-radius:12px;padding:16px;background:var(--bg)}
+.card h3{margin-bottom:6px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th{text-align:left;font-weight:600;font-size:14px;color:var(--mut);border-bottom:2px solid var(--ink);padding:8px 10px;vertical-align:bottom}
+td{border-bottom:1px solid var(--line);padding:10px;vertical-align:top}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+tr.tot td{font-weight:700;border-bottom:2px solid var(--ink)}
+.modbar{display:flex;height:44px;border-radius:8px;overflow:hidden;margin:10px 0 16px}
+.modbar div{display:flex;align-items:center;padding:0 10px;color:#fff;font:600 14px "Red Hat Text",sans-serif;white-space:nowrap;overflow:hidden}
+.tl{list-style:none;margin:0;padding:0;border-left:3px solid var(--line);margin-left:8px}
+.tl li{position:relative;padding:0 0 14px 22px}
+.tl li::before{content:"";position:absolute;left:-9px;top:5px;width:15px;height:15px;border-radius:50%;background:var(--bg);border:3px solid var(--band)}
+.tl li.now::before{border-color:var(--acc);background:var(--acc)}
+.tl b{font:700 17px "Red Hat Display",sans-serif;margin-right:8px}
+details{border:1px solid var(--line);border-radius:10px;padding:0 16px;background:var(--bg);margin-top:12px}
+details summary{cursor:pointer;min-height:48px;display:flex;align-items:center;font-weight:600}
+details[open] summary{border-bottom:1px solid var(--line);margin-bottom:10px}
+ol.comp{padding-left:24px;margin:0 0 14px}
+ol.comp li{margin-bottom:6px}
+.pills{display:flex;flex-wrap:wrap;gap:6px}
+.lines{display:grid;grid-template-columns:repeat(auto-fill,minmax(17em,1fr));gap:12px}
+.lines .card .r{font-size:13px;color:var(--mut);margin-bottom:8px}
+.lines dt{font-size:13px;color:var(--mut);margin-top:8px}
+.lines dd{margin:2px 0 0;font-size:15px}
+.obs li{margin-bottom:8px}
+.totop{display:inline-flex;align-items:center;margin-top:24px;min-height:44px;padding:0 14px;border-radius:8px;border:1px solid var(--line);font-size:14px;font-weight:600;color:var(--ink);text-decoration:none;background:var(--bg)}
+footer{font-size:14px;color:var(--mut)}
+@media(max-width:1000px){.grid5{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:900px){.top .lead,.planwrap,.two{grid-template-columns:minmax(0,1fr)}.three{grid-template-columns:minmax(0,1fr)}.intro{grid-template-columns:repeat(2,minmax(0,1fr))}.intro .lb{grid-column:1/-1}}
+@media(max-width:600px){.grid5{grid-template-columns:minmax(0,1fr)}table{font-size:13px}th,td{padding:6px 4px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:block;border:0;padding:3px 0}.stack td::before{content:attr(data-l);display:block;font-size:12.5px;color:var(--mut)}}
+@media(prefers-reduced-motion:reduce){.uc{transition:none}}
+
+:root{--sea:light-dark(#e3ebf6,#0c1a3a);--land:light-dark(#ffffff,#16285a);--nb:light-dark(#eef1f6,#101d40)}
+.ctxg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:32px;align-items:start}
+.mapbox{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px}
+.mapbox .fig{position:relative;aspect-ratio:350/270;cursor:zoom-in}
+.mapbox .fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.vm text{paint-order:stroke;stroke:var(--sea);font-family:"Red Hat Text",sans-serif;font-weight:600;fill:var(--ink)}
+.vm .num{stroke:none;fill:#fff}
+.vm .ref{fill:var(--mut);font-weight:500}
+.pins{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:6px;font-size:14px}
+.pins li{display:grid;grid-template-columns:24px minmax(0,1fr);gap:8px;align-items:start}
+.pins b{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:50%;color:#fff;font-size:12px}
+.mapbtn{margin-top:10px;font:600 15px "Red Hat Text",sans-serif;min-height:44px;padding:0 16px;border-radius:8px;border:1px solid var(--band);background:var(--band);color:#fff;cursor:pointer}
+.ov{position:fixed;inset:0;z-index:50;background:var(--bg);display:flex;flex-direction:column}
+.ov[hidden]{display:none}
+.ovbar{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px max(2vw,12px);border-bottom:1px solid var(--line)}
+.ovbar h3{font-size:17px}
+.ovbar button{font:600 15px "Red Hat Text",sans-serif;min-height:44px;padding:0 16px;border-radius:8px;border:1px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer}
+.ovsc{flex:1;overflow:auto;padding:12px}
+#vmapBig{display:block;width:max(min(100%,1300px),900px);height:auto;aspect-ratio:1000/840;margin:0 auto}
+.rows{display:grid;gap:8px}
+.row{display:grid;grid-template-columns:minmax(0,16em) minmax(0,1fr) 4em;gap:12px;align-items:center;font-size:15px}
+.row .bar{height:18px;border-radius:3px}
+.row b{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.row.q{font-size:13px;color:var(--mut);font-weight:600;margin-top:8px}
+.road{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:8px}
+.ph{border:1px solid var(--line);border-radius:12px;padding:16px;background:var(--bg)}
+.ph.now{border:2px solid var(--acc);background:var(--acc2)}
+.ph b{font:700 18px "Red Hat Display",sans-serif;display:block}
+.ph .d{font-size:14px;color:var(--mut);margin-bottom:8px}
+.ph ul{margin:0;padding-left:18px;font-size:15px}
+.ap{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:28px;align-items:start;margin-top:16px}
+.st{list-style:none;counter-reset:s;margin:0;padding:0;display:grid;gap:8px}
+.st li{counter-increment:s;display:grid;grid-template-columns:32px minmax(0,1fr);gap:10px;align-items:start;font-size:15px}
+.st li::before{content:counter(s);display:flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:50%;background:var(--band);color:#fff;font-weight:700;font-size:13px}
+.st li span{display:block;font-size:14px;color:var(--mut)}
+.side{display:grid;gap:16px}
+.side .card{background:var(--panel)}
+@media(max-width:900px){.ctxg,.ap{grid-template-columns:minmax(0,1fr)}.road{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.road{grid-template-columns:minmax(0,1fr)}.row{grid-template-columns:minmax(0,1fr) 3.5em}.row .bar{grid-column:1/-1;order:3}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header class="band top" id="top">
+  <div class="wrap">
+    <span class="draft">Borrador de trabajo · Versión 1 · 30 de noviembre de 2026</span>
+    <p class="kicker">Propuesta de rediseño curricular · Dirección de Postgrado FaCES · Universidad de Carabobo</p>
+    <div class="lead">
+      <div>
+        <h1>Maestría en Gerencia Tributaria<span style="display:block;font-size:.5em;font-weight:600;margin-top:10px;letter-spacing:-.01em">Magíster Scientiarum · Campus Bárbula</span></h1>
+        <p style="margin-top:14px">Rediseño por competencias de la Especialización en Gerencia Tributaria (antes Gerencia Fiscal), para formar profesionales en la gestión del tributo venezolano, la cultura tributaria y las políticas públicas tributarias, en cinco cuatrimestres semipresenciales.</p>
+        <p style="font-size:15px;color:#fff;font-weight:600;margin:0">Comisión redactora: Dr. Leonardo Villalba, Director de Postgrado de FaCES</p>
+      </div>
+      <div class="figs">
+        <div><b>39 UC</b><span>en 4 módulos de competencias</span></div>
+        <div><b>5</b><span>cuatrimestres de 12 semanas</span></div>
+        <div><b>25</b><span>participantes por cohorte, dos cohortes al año</span></div>
+        <div><b>3 horarios</b><span>semipresencial: regular, sabatino o in company</span></div>
+      </div>
+    </div>
+  </div>
+</header>
+<nav class="scroll" aria-label="Secciones">
+  <a href="#malla">Malla curricular</a><a href="#porque">Por qué ahora</a><a href="#contexto">Contexto</a><a href="#antecedentes">Antecedentes</a><a href="#competencias">Competencias</a><a href="#creditos">Créditos</a><a href="#pedagogia">Pedagogía</a><a href="#administracion">Administración</a><a href="#sede">Sede</a><a href="#participantes">Participantes</a><a href="#postulacion">Postulación</a><a href="#egreso">Egreso</a><a href="#investigacion">Investigación</a><a href="#docentes">Docentes</a><a href="#cronograma">Cronograma</a><a href="#economico">Estudio económico</a><a href="#observaciones">Observaciones</a><a href="#fuentes">Fuentes</a>
+</nav>
+
+<section class="band" id="malla">
+  <div class="wrap">
+    <h2>Las competencias se construyen en cinco cuatrimestres y cierran con el trabajo de grado</h2>
+    <p class="note">Toque una unidad curricular para ver sus competencias y docentes, o un módulo para resaltar sus unidades. Antes del primer cuatrimestre hay un curso introductorio obligatorio.</p>
+    <div class="filters" id="filters" role="group" aria-label="Resaltar un módulo"></div>
+    <div class="planwrap">
+      <div>
+        <div class="intro" id="intro"></div>
+        <div class="grid5" id="grid"></div>
+      </div>
+      <aside class="panel" id="panel" aria-live="polite"></aside>
+    </div>
+  </div>
+</section>
+
+<section class="band alt" id="porque">
+  <div class="wrap two">
+    <div>
+      <h2>Venezuela necesita gerentes tributarios que fortalezcan el cumplimiento voluntario</h2>
+      <p>El diagnóstico describe un Estado que dependió por décadas de la renta petrolera y que se apoya cada vez más en la recaudación tributaria y en contribuciones parafiscales. Señala la desconfianza entre fisco y contribuyente, la evasión y la elusión, y propone formar especialistas que fortalezcan una cultura tributaria de cumplimiento voluntario, con base en el artículo 133 de la Constitución.</p>
+      <p>La propuesta parte de las autoevaluaciones del programa y del trabajo con docentes, estudiantes, egresados y empleadores, y justifica el rediseño por su pertinencia social, su relevancia disciplinar y su vigencia metodológica.</p>
+    </div>
+    <div>
+      <h3 style="margin-bottom:8px">Diagnóstico y necesidades de formación</h3>
+      <ul class="comp" id="diag" style="padding-left:20px"></ul>
+      <h3 style="margin:16px 0 8px">Áreas de formación</h3>
+      <div class="pills" id="areas"></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="contexto">
+  <div class="wrap">
+    <h2>La sede está en Bárbula, Valencia, en el centro del país</h2>
+    <div class="ctxg">
+      <div id="ctxText"></div>
+      <figure class="mapbox" style="margin:0">
+        <div class="fig" id="mapFig"><svg id="vmap" class="vm" role="img"></svg></div>
+        <button type="button" class="mapbtn" id="mapOpen">Ver mapa completo de Venezuela</button>
+        <ol class="pins" id="pins"></ol>
+        <figcaption class="note" style="margin-top:8px">Contornos: Natural Earth. Toque el mapa o el botón para abrir el mapa completo.</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section class="band alt" id="antecedentes">
+  <div class="wrap two">
+    <div>
+      <h2>Casi treinta años de trayectoria en la FaCES</h2>
+      <p>El programa nació como Especialización en Gerencia Fiscal, fue acreditado por el Consejo Nacional de Universidades y ha pasado por varias autoevaluaciones. La versión 1 del rediseño lo convierte en Maestría.</p>
+      <div class="three" id="mvo" style="grid-template-columns:minmax(0,1fr);margin-top:12px"></div>
+    </div>
+    <div><ol class="tl" id="tl"></ol></div>
+  </div>
+</section>
+
+<section class="band" id="competencias">
+  <div class="wrap">
+    <h2>Una competencia global, cuatro genéricas y 24 específicas</h2>
+    <div class="card" style="margin-bottom:16px"><h3>Competencia global</h3><p style="margin:0;max-width:none" id="cg"></p></div>
+    <div class="two">
+      <div><h3 style="margin-bottom:8px">Competencias genéricas</h3><ol class="comp" id="gen"></ol></div>
+      <div><h3 style="margin-bottom:8px">Objetivo general</h3><p id="og" style="font-size:15px"></p></div>
+    </div>
+    <details><summary>Ver las 24 competencias específicas</summary><ol class="comp" id="esp"></ol></details>
+    <details><summary id="oeSum"></summary><ol class="comp" id="oe"></ol></details>
+  </div>
+</section>
+
+<section class="band alt" id="creditos">
+  <div class="wrap">
+    <h2>Gestión y administración tributaria concentra 21 de las 39 unidades crédito</h2>
+    <div class="modbar" id="modbar" role="img"></div>
+    <div class="rows" id="rows"></div>
+    <h3 style="margin:28px 0 8px">Módulos de competencias</h3>
+    <div class="scroll"><table class="stack" id="modt"></table></div>
+    <h3 style="margin:24px 0 8px">Opciones de electivas</h3>
+    <div class="pills" id="elect"></div>
+    <p class="note" style="margin-top:10px">Al aprobar cada módulo completo, la Dirección de Postgrado y la Facultad otorgan un Certificado de Competencias por módulo. Las fichas del documento no detallan horas por unidad curricular.</p>
+  </div>
+</section>
+
+<section class="band" id="pedagogia">
+  <div class="wrap two">
+    <div>
+      <h2>Enfoque transcomplejo ecosistémico: formar un «Ser» competente</h2>
+      <p>El diseño adopta el enfoque Transcomplejo Ecosistémico Formativo de la Universidad de Carabobo (Durant y Naveda, 2012), que integra competencias genéricas y específicas desde una perspectiva inter y transdisciplinaria, con bases filosóficas, psicológicas, sociológicas, andragógicas y legales.</p>
+      <h3 style="margin:16px 0 8px">Principios curriculares</h3>
+      <div class="pills" id="princ"></div>
+      <h3 style="margin:20px 0 8px">Estrategias didácticas (Lo Priore y Sarraute, 2014)</h3>
+      <div class="pills" id="estr"></div>
+    </div>
+    <div>
+      <h3 style="margin-bottom:8px">Evaluación continua (Tobón, 2014)</h3>
+      <div class="two" style="gap:16px">
+        <div><b style="font-size:14px">Técnicas</b><ul class="comp" id="tec" style="padding-left:20px;font-size:15px"></ul></div>
+        <div><b style="font-size:14px">Instrumentos</b><ul class="comp" id="ins" style="padding-left:20px;font-size:15px"></ul></div>
+      </div>
+      <p>Cada facilitador establece y discute con los participantes su sistema de evaluación al inicio del curso. La evaluación es un proceso reflexivo y cíclico, no solo una calificación.</p>
+      <p class="note">Las tutorías son clave en los Seminarios de Investigación y en el trabajo de grado.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band alt" id="administracion">
+  <div class="wrap">
+    <h2>Una Comisión Coordinadora dirige el programa dentro de la Dirección de Postgrado FaCES</h2>
+    <div class="scroll"><table class="stack" id="admt"></table></div>
+  </div>
+</section>
+
+<section class="band" id="sede">
+  <div class="wrap">
+    <h2>Campus Bárbula: Edificio de Postgrado e Investigación de la FaCES</h2>
+    <div class="three" id="sedec"></div>
+    <h3 style="margin:24px 0 8px">Horarios</h3>
+    <div class="scroll"><table class="stack" id="reg"></table></div>
+  </div>
+</section>
+
+<section class="band alt" id="participantes">
+  <div class="wrap two">
+    <div>
+      <h2>Para profesionales con al menos tres años en el área fiscal</h2>
+      <ul class="comp" id="ping" style="padding-left:20px"></ul>
+    </div>
+    <div>
+      <h3 style="margin-bottom:8px">Carreras de procedencia</h3>
+      <div class="pills" id="carr"></div>
+      <p class="note" style="margin-top:12px">Título de licenciatura o equivalente, de una institución de reconocido prestigio, con un plan de estudios de al menos cuatro años.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="postulacion">
+  <div class="wrap">
+    <h2>El ingreso combina revisión de credenciales, entrevista y curso introductorio</h2>
+    <p>La Comisión Coordinadora conduce el proceso; la Dirección de Postgrado publica la preinscripción y formaliza la lista de admitidos.</p>
+    <div class="ap">
+      <ol class="st" id="apSteps"></ol>
+      <div class="side">
+        <div class="card"><h3 style="margin-bottom:8px">Recaudos</h3><ul class="comp" id="docs" style="padding-left:20px;font-size:15px;margin:0"></ul></div>
+        <div class="card"><h3 style="margin-bottom:8px">Criterios de admisión</h3><ul class="comp" id="crit" style="padding-left:20px;font-size:15px;margin:0"></ul></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band alt" id="egreso">
+  <div class="wrap">
+    <h2>Egreso, permanencia y reconocimiento de estudios</h2>
+    <div class="three" id="req"></div>
+  </div>
+</section>
+
+<section class="band" id="investigacion">
+  <div class="wrap">
+    <h2>Ocho líneas de investigación del CIDTCT orientan el trabajo de grado</h2>
+    <p>Aprobadas por el Consejo Universitario (CU-027-1674-2012 del 01/10/2012).</p>
+    <div class="lines" id="lin"></div>
+    <h3 style="margin:24px 0 8px">Trabajo de grado</h3>
+    <ul class="comp" id="teg" style="padding-left:20px"></ul>
+  </div>
+</section>
+
+<section class="band alt" id="docentes">
+  <div class="wrap">
+    <h2 id="docH"></h2>
+    <div class="filters" id="dfil" role="group" aria-label="Filtrar docentes por unidad curricular"></div>
+    <div class="scroll"><table class="stack" id="doct"></table></div>
+  </div>
+</section>
+
+<section class="band" id="cronograma">
+  <div class="wrap">
+    <h2>El trayecto del participante: del curso introductorio al trabajo de grado</h2>
+    <p>Duraciones según el documento; las fechas de cada cohorte las fija la Dirección de Postgrado.</p>
+    <div class="road" id="road"></div>
+  </div>
+</section>
+
+<section class="band alt" id="economico">
+  <div class="wrap">
+    <h2>Autofinanciado con matrícula por cuatrimestre y aporte de la FaCES</h2>
+    <div class="three" id="eco"></div>
+  </div>
+</section>
+
+<section class="band" id="observaciones">
+  <div class="wrap">
+    <h2>Observaciones de consistencia en la versión 1</h2>
+    <p>Puntos del documento que conviene revisar antes de la versión 2.</p>
+    <ul class="comp obs" id="obs" style="padding-left:20px"></ul>
+  </div>
+</section>
+
+<footer class="band alt" id="fuentes">
+  <div class="wrap">
+    <h3 style="margin-bottom:8px">Fuente y créditos</h3>
+    <p>Fuente: «Rediseño del programa de Especialización en Gerencia Tributaria · Maestría en Gerencia Tributaria», Dirección de Postgrado FaCES, Universidad de Carabobo, versión 1, 30 de noviembre de 2026. Esta página resume y reorganiza su contenido; el mapa y las observaciones de consistencia son agregados de esta página.</p>
+    <p id="cred"></p>
+  </div>
+</footer>
+
+<div id="mapOv" class="ov" hidden role="dialog" aria-modal="true" aria-labelledby="ovT"><div class="ovbar"><h3 id="ovT">Venezuela: sede de la Maestría y zona central</h3><button type="button" id="ovX">Cerrar</button></div><div class="ovsc"><svg id="vmapBig" class="vm" role="img" aria-label="Mapa de Venezuela con la sede de la Maestría en Bárbula, Valencia"></svg></div></div>
+
+<script>
+{
+const D = {"mods": [{"n": "Fundamentos básicos para la Gerencia Tributaria", "s": "Fundamentos", "uc": 8, "d": "Normas que rigen el sistema tributario, principios constitucionales, relación jurídica tributaria e incidencia de la política fiscal en la asesoría y consultoría."}, {"n": "Gestión y administración tributaria", "s": "Gestión", "uc": 21, "d": "Planificar, controlar y asesorar al contribuyente en distintos escenarios, con juicio sobre cada situación planteada."}, {"n": "Desarrollo de la investigación e innovación", "s": "Investigación", "uc": 6, "d": "Herramientas para elaborar, presentar y aprobar el proyecto y el trabajo de grado, con aportes al sistema tributario y a la relación fisco-contribuyente."}, {"n": "Tópicos de actualidad para la Gerencia Tributaria", "s": "Electivas", "uc": 4, "d": "Competencias complementarias: actualiza la formación con contenidos tributarios novedosos."}], "ucs": [{"id": "TPF", "n": "Teoría y Política Fiscal", "m": 0, "q": 1, "uc": 3, "k": "Teoría y Política Fiscal", "c": ["Determina las teorías subyacentes en la aplicación de los hechos imponibles del Sistema Tributario Nacional.", "Analiza conceptos macroeconómicos (demanda agregada, PIB, nivel de precios) y su relación con la recaudación.", "Analiza la política monetaria, fiscal y económica y su impacto socioeconómico.", "Valora la economía pública y los efectos de la acción fiscal."]}, {"id": "TGT", "n": "Teoría General del Tributo", "m": 0, "q": 1, "uc": 3, "k": "Teoría General del Tributo", "c": ["Identifica las clases y características de tributos, tasas y contribuciones especiales.", "Reconoce la naturaleza de la relación jurídica tributaria.", "Analiza la obligación tributaria: nacimiento, hecho imponible, elementos y exigibilidad.", "Reconoce los sujetos de la obligación tributaria."]}, {"id": "PJT", "n": "Principios Jurídicos Tributarios", "m": 0, "q": 1, "uc": 2, "k": "Principios Jurídicos", "c": ["Analiza la estructura lógica de la norma jurídica.", "Identifica los principios constitucionales, legales, éticos y económicos del tributo.", "Desarrolla el análisis crítico de la relación entre los sujetos tributarios."]}, {"id": "TD", "n": "Tributación Directa", "m": 1, "q": 2, "uc": 3, "k": "Tributación Directa", "c": ["Maneja la hipótesis de incidencia, formas de gravamen y factores de conexión.", "Determina sujetos pasivos e incentivos fiscales.", "Asesora en la declaración de ISLR y en precios de transferencia internacionales.", "Aplica los principios de los tributos sucesorales."]}, {"id": "TI", "n": "Tributación Indirecta", "m": 1, "q": 2, "uc": 3, "k": "Tributación Indirecta", "c": ["Identifica los tributos al consumo nacionales e internacionales.", "Asesora en IVA y en el impuesto a cigarrillos y manufacturas de tabaco.", "Aplica el cálculo de impuestos a sucesiones y donaciones.", "Interpreta el régimen aduanero, el timbre fiscal y la ley de telecomunicaciones."]}, {"id": "TML", "n": "Tributación Municipal y Local", "m": 1, "q": 2, "uc": 3, "k": "Tributación Municipal", "c": ["Estudia los aspectos legales y prácticos del municipio y sus competencias tributarias.", "Evalúa y proyecta los ingresos municipales para la gestión pública.", "Asesora en los procesos tributarios municipales para el desarrollo local."]}, {"id": "DPT", "n": "Derecho Procesal Tributario", "m": 1, "q": 3, "uc": 3, "k": "Derecho Procesal", "c": ["Caracteriza el acto administrativo y los procedimientos sumario y simple.", "Asesora sobre la potestad de la Administración, la revisión de oficio y los recursos administrativos.", "Asesora en deberes formales de contribuyentes, responsables y terceros.", "Analiza el Código Orgánico Tributario y su aplicación."]}, {"id": "PT", "n": "Planificación Tributaria", "m": 1, "q": 3, "uc": 3, "k": "Planificación Tributaria", "c": ["Controla las obligaciones por impuestos, tasas y contribuciones de una organización.", "Prevé las consecuencias tributarias de las decisiones del ejercicio.", "Aplica herramientas de planificación estratégica para reducir la carga tributaria dentro de la ley."]}, {"id": "TA", "n": "Tributación Aduanera", "m": 1, "q": 3, "uc": 3, "k": "Tributación Aduanera", "c": ["Describe la administración tributaria y aduanera y sus sujetos.", "Analiza la obligación tributaria aduanera.", "Desarrolla las operaciones de importación y exportación.", "Estudia el arancel, el sistema armonizado y los términos del comercio internacional."]}, {"id": "AT", "n": "Auditoría Tributaria", "m": 1, "q": 4, "uc": 3, "k": "Auditoria Tributaria", "c": ["Verifica que las declaraciones reflejen fielmente las operaciones registradas.", "Determina bases imponibles, créditos, exenciones y diferencias a cobrar.", "Detecta incumplimientos y controla la declaración de ISLR."]}, {"id": "S1", "n": "Seminario de Investigación I", "m": 2, "q": 4, "uc": 3, "k": "Seminarios de Investigación", "c": ["Plantea el problema, los objetivos, la justificación y los alcances de la investigación.", "Elabora el marco referencial, los antecedentes y las teorías vinculadas."]}, {"id": "E1", "n": "Electiva I", "m": 3, "q": 4, "uc": 2, "k": null, "c": ["Unidad a elegir entre las opciones de electivas del programa."]}, {"id": "S2", "n": "Seminario de Investigación II", "m": 2, "q": 5, "uc": 3, "k": null, "c": ["Aborda la investigación en una línea del programa con consistencia metodológica.", "Conoce enfoques, paradigmas, métodos y técnicas de investigación.", "Ejecuta diagnósticos participativos y diseña proyectos para la gestión de los tributos."]}, {"id": "E2", "n": "Electiva II", "m": 3, "q": 5, "uc": 2, "k": null, "c": ["Unidad a elegir entre las opciones de electivas del programa."]}], "intro": [["Ética y Tributación", "32 h"], ["Metodología de Investigación e Innovación", "48 h"], ["Plataforma Virtual y TIC", "32 h"], ["Tópico de actualidad en Gestión Tributaria", "48 h"]], "elect": ["Cultura Tributaria", "Régimen Aduanero", "Problemas Tributarios Venezolanos e Internacionales", "Planificación estratégica y operativa", "Aduana y Comercio Exterior", "Tributos Parafiscales", "Control de Gestión", "Descentralización Fiscal", "Derecho Administrativo Tributario", "Tópicos de Aduanas"], "areas": ["Teoría General del Tributo", "Asesoría tributaria", "Consultoría fiscal y tributaria", "Derecho"], "tl": [["1970", "El Consejo Universitario crea los estudios de postgrado de la UC (Acta 413, 11-08-1970); en 1971 nace el Área de Estudios de Postgrado."], ["1996", "Se aprueba la Especialización en Gerencia Fiscal (Consejo Universitario, 30-09-1996)."], ["2003", "El Consejo Nacional de Universidades acredita el programa (oficio CNU-SP-RI-0223/2003)."], ["2009", "Jornadas de autoevaluación interna de la Dirección de Postgrado FaCES."], ["2011", "Nueva autoevaluación reguladora del programa."], ["2016", "El Consejo de Postgrado aprueba el informe de autoevaluación (28-04-2016), avalado por el Consejo de Facultad (11-11-2016)."], ["2026", "Versión 1 del rediseño como Maestría en Gerencia Tributaria (30-11-2026)."]], "mvo": [["Misión", "Desarrollar competencias de cuarto nivel que refuercen las habilidades del profesional de las Ciencias Económicas y Sociales para aportar soluciones y transformaciones en entidades públicas y privadas, con impacto en los problemas de la comunidad."], ["Visión", "Ser un programa de alto prestigio académico que forme magísteres en el área tributaria con sólidas competencias en las nuevas tendencias de la política fiscal, y una alternativa determinante para nuevas políticas de gestión pública y privada en la zona central del país."]], "og": "Potenciar procesos de formación de profesionales con calidad y pertinencia que cuenten con competencias en la gestión del tributo venezolano, comprendan las ciencias fiscales y tributarias y el ordenamiento impositivo del país, coadyuven en la construcción de un sistema tributario eficiente y eficaz, contribuyan a la consolidación de una cultura tributaria nacional y a la definición de políticas públicas tributarias que satisfagan las necesidades sociales del país y la región.", "oe": ["Valorar la relación Estado, Ética y Gestión Tributaria y las responsabilidades del especialista en tributos.", "Propiciar el conocimiento profundo de la ciencia tributaria y de las nuevas tendencias de armonización tributaria en situaciones de incertidumbre.", "Estudiar los fundamentos del sistema tributario para optimizar la gestión de los recursos.", "Comprender los escenarios ecosistémicos vinculados al bien común, el emprendimiento y el buen gobierno corporativo.", "Analizar los eventos macroeconómicos y fiscales y sus implicaciones para la transformación del modelo económico venezolano e internacional.", "Determinar las teorías subyacentes en la aplicación de los hechos imponibles del sistema tributario nacional e internacional.", "Comprender la planificación, ejecución, presupuestación, evaluación y control de la administración fiscal.", "Desarrollar la competencia para diagnosticar situaciones fiscales complejas y ofrecer soluciones creativas.", "Analizar el ordenamiento jurídico venezolano del proceso tributario.", "Comprender el gravamen sobre la renta y el patrimonio y sus efectos en las decisiones de consumidores, empresarios y el Estado.", "Formar sobre el gravamen de la producción, venta, importación y exportación de bienes y servicios.", "Comprender la tributación municipal y local.", "Fortalecer la cultura tributaria a partir de los valores, creencias y conocimientos compartidos por la sociedad.", "Reforzar el uso de herramientas de investigación en la gerencia tributaria en el contexto de la globalización.", "Desarrollar competencias para aplicar el ordenamiento jurídico-tributario frente a la globalización y la renta mundial.", "Contribuir a la adaptabilidad al cambio de las situaciones fiscales y tributarias."], "cg": "Promueve e implementa estrategias tributarias para fortalecer el compromiso, las acciones y los valores de la relación fisco-contribuyente. Aplica y hace cumplir los principios y lineamientos que rigen el fisco en Venezuela, con apoyo en las teorías de la administración del tributo y en las tecnologías de información, y orienta a entidades públicas y privadas hacia decisiones pertinentes con el marco teórico y legal, con ética, transparencia y responsabilidad social.", "gen": ["Analiza los tributos nacionales, estadales y municipales y vela por su pago para evitar ilícitos y sanciones.", "Planifica y controla los recursos de organizaciones públicas y privadas considerando la incidencia de la política tributaria.", "Ajusta los planes de las organizaciones a los cambios de la política fiscal del país.", "Analiza la normativa tributaria para los procedimientos administrativos y los recursos administrativos y judiciales de defensa del contribuyente."], "esp": ["Aplica principios éticos en los procedimientos del Código Orgánico Tributario y en los recursos de defensa del contribuyente.", "Analiza la actividad financiera del Estado: ingresos, gastos y financiamiento.", "Comprende la determinación y la obligación tributaria, la clasificación de los tributos y los derechos y deberes de Administración y contribuyentes.", "Comprende la imposición directa y sus sujetos.", "Determina el concepto de renta y las modalidades del impuesto para asesorar a los sujetos.", "Analiza la imposición indirecta y la traslación del impuesto.", "Maneja la clasificación de los impuestos indirectos, especiales y generales.", "Reconoce las bases constitucionales y legales de la tributación municipal y local.", "Comprende la autonomía, la descentralización y la potestad tributaria municipal.", "Promueve la cultura tributaria mediante estrategias gerenciales de formación del contribuyente.", "Interpreta los conceptos de cultura tributaria, estrategias gerenciales y formación del contribuyente.", "Define estrategias gerenciales para incentivar la cultura tributaria.", "Diseña estrategias gerenciales aplicables desde organismos gubernamentales.", "Valora el régimen de normas, trámites e incentivos aduaneros y tributarios.", "Analiza los problemas de los tributos del ordenamiento venezolano e internacional y propone soluciones.", "Analiza, recomienda y ejecuta los mecanismos de defensa del contribuyente, incluidos los procedimientos judiciales.", "Maneja planes, métodos y procedimientos tributarios para el control de gestión.", "Comprende la importancia de la descentralización para reducir problemas de distribución entre niveles de gobierno.", "Reconoce la relación jurídica entre el Estado y los individuos en la gestión del sistema tributario.", "Aplica acciones de fiscalización del cumplimiento de la obligación tributaria.", "Aplica la homogeneización de normas y procedimientos tributarios entre municipios.", "Comprende la doble tributación y la sobreimposición para proteger la capacidad contributiva y la no confiscatoriedad.", "Promueve la simplificación del sistema tributario.", "Diseña y desarrolla proyectos de investigación aplicados a la gestión tributaria."], "ping": ["Tres años de experiencia en el área fiscal, o cursos de formación profesional en asuntos fiscales o tributarios.", "Desempeño como licenciado en Administración, Economía, Contaduría Pública, Ciencias Fiscales o Derecho, o como docente en gerencia fiscal o tributaria.", "Aprobar el curso introductorio o de inducción.", "Aprobar la prueba de conocimiento en el área tributaria.", "Demostrar dominio del área fiscal o tributaria en una entrevista personal."], "req": [["Egreso", ["Aprobar 39 unidades crédito en los cuatro módulos.", "Dominio instrumental de un idioma oficial de la ONU distinto al materno.", "Aprobar el trabajo de grado, con tutor de contenido y asesor metodológico, ante un jurado de tres miembros."]], ["Permanencia", ["Índice de rendimiento mínimo de 14 puntos.", "Retiro voluntario temporal de hasta un año.", "Retiro de una asignatura dentro de las primeras cuatro semanas.", "Quien termine las asignaturas sin presentar el trabajo de grado se inscribe cada cuatrimestre pagando el equivalente a una asignatura de 3 UC."]], ["Reconocimiento de estudios", ["Equivalencia: hasta 50% de los créditos, por estudios en otras instituciones.", "Convalidación: al menos 75% de coincidencia de contenidos, por estudios en la UC.", "El trabajo de grado no se reconoce por ninguna de las dos vías."]]], "reg": [["Regular", "Lunes a viernes, 5:30 p. m. a 8:30 p. m.", "Participantes que pueden estudiar entre semana"], ["Sabatino", "Sábados, 8:00 a. m. a 3:00 p. m.", "Quienes trabajan en horario de oficina o vienen de otros estados"], ["In Company", "Por acuerdo entre las partes", "Organizaciones públicas o privadas que piden el programa en sus instalaciones"]], "princ": ["Transversalidad", "Pertinencia", "Hologramático", "Coherencia", "Flexibilidad", "Educación permanente"], "teg": ["Individual, bajo la supervisión de un tutor propuesto por el estudiante y evaluado por la Comisión Coordinadora.", "El proyecto se presenta con aval escrito del tutor y se decide en un máximo de 30 días hábiles.", "Debe inscribirse en un plazo no mayor de cuatro años desde el inicio de los estudios.", "Puede seguir enfoques cuantitativos o cualitativos con impacto social nacional, latinoamericano y caribeño."], "estr": ["Experiencias vivenciales", "Proyectos", "Seminarios", "Talleres", "Foros virtuales", "Exposiciones", "Clases prácticas", "Ejemplificación", "Estrategias comparativas", "Estrategias de transferencia", "Tutorías", "Redes semánticas", "Estrategias de síntesis", "Estrategias propositivas"], "tec": ["Observación", "Entrevistas focalizadas", "Pruebas de conocimiento", "Pruebas de competencias cognitivas", "Pruebas de ejecución"], "ins": ["Cuestionarios de preguntas abiertas", "Diario de campo", "Listas de cotejo", "Ensayos", "Escalas de valoración"], "lin": [{"n": "Mega-Tendencias Tributarias", "r": "Leonardo Villalba González", "t": "Investigación, innovación y conocimiento jurídico, fiscal y tributario", "s": "Tributación internacional, nacional y local; cultura tributaria; tributos y pymes; talento humano", "p": "Gestión del conocimiento tributario; participación ciudadana y sustentabilidad"}, {"n": "Principios Constitucionales Tributarios", "r": "Rogelio Alejandro Hernández", "t": "Visión humanística de los principios tributarios", "s": "Progresividad, capacidad, equidad, justicia y ética", "p": "Creación de programas de formación en ciencias fiscales y tributarias"}, {"n": "Gestión Tributaria Nacional", "r": "Carlos José Alvarado Oñate", "t": "Tributación directa e indirecta, desarrollo y políticas de Estado", "s": "Tecnología aplicada a la tributación; virtualidad tributaria", "p": "Políticas fiscales y pobreza en Venezuela"}, {"n": "Gestión Tributaria Local", "r": "Oswaldo Federico Briceño Guerra", "t": "Recaudación fiscal; tributación estadal, regional y local", "s": "Ingresos tributarios, armonización y complejidad tributaria", "p": "Incentivos fiscales para el desarrollo"}, {"n": "Gestión de la Cultura Tributaria", "r": "Leonardo Villalba González", "t": "Nuevas megatendencias, entorno socioeconómico, ética tributaria compleja", "s": "Sistemas complejos tributarios, ciudadanía, comunidad y responsabilidad social", "p": "Conocimiento tributario, participación ciudadana y sustentabilidad"}, {"n": "Gestión Estratégica Tributaria de las Pymes", "r": "Freddy Hernández Monrroy", "t": "", "s": "", "p": "Políticas fiscales y pobreza en Venezuela"}, {"n": "Procesos y Productos de la Investigación", "r": "Gladys Maribel Guillén Sánchez", "t": "Conocimiento contable, administrativo y tributario; epistemología, metodología y educación tributaria", "s": "Historias de vida contables y tributarias; paradigmas de investigación; cambio social", "p": "Gestión investigativa en tributación; armonización de líneas de investigación con políticas de Estado"}, {"n": "Innovación y Desarrollo Humano", "r": "Ángela Fernández de Hernández", "t": "Innovación, pensamiento emergente, globalización y emprendimiento", "s": "Complejidad social, incertidumbre, creatividad y desarrollo comunitario", "p": "Líneas de investigación y formación del talento humano"}], "fac": [{"n": "Rogelio Hernández", "g": ["Especialista en Gerencia Tributaria", "Licenciado en Contaduría Pública", "Licenciado en Administración Comercial", "Abogado"], "u": "Principios Jurídicos Tributarios Teoría General del Tributos Tributación Directa", "h": 40, "a": "Coordinador Especialización Coordinador de Línea Principios Constitucionales Tributarios Profesor"}, {"n": "Leonardo Villalba", "g": ["Doctor en Ciencias Administrativas", "Especialista en Gerencia Fiscal", "Magister en Curriculum. Mención Evaluación", "Especialista en Evaluación Curricular", "Abogado"], "u": "Teoría General del Tributos Derecho Administrativo Tributario Cultura Tributaria Seminarios de Investigación", "h": 15, "a": "Coordinador de Línea a) Mega tendencias Tributarias y; b) Gestión de la Cultura Tributaria Profesor Investigador"}, {"n": "Ángela de Hernández", "g": ["Doctora en Ciencias de la Educación", "Magister en Diseño Curricular", "Licenciada en Contaduría Pública", "Licenciada en Administración Comercial"], "u": "Seminarios de Investigación Ética Tributaria", "h": 15, "a": "Coordinador de Línea Innovación Profesor Investigador"}, {"n": "Carlos Alvarado Oñate", "g": ["Especialista en Gerencia Tributaria", "Licenciado en Contaduría Pública", "Abogado"], "u": "Tributación Directa Tributación Indirecta", "h": 15, "a": "Profesor Investigador"}, {"n": "Oswaldo Briceño Aular", "g": ["Especialista Tributario", "Abogado"], "u": "Teoría General del Tributos Principios Jurídicos Tributarios", "h": 15, "a": "Profesor Investigador"}, {"n": "José Natera", "g": ["Especialista en Gerencia Tributaria", "Licenciado en Contaduría Pública"], "u": "Tributación Directa Tributación Indirecta Planificación Tributaria", "h": 15, "a": "Profesor Investigador"}, {"n": "Oswaldo Briceño Guerra", "g": ["Especialista en Gerencia Tributaria", "Licenciado en Contaduría Pública"], "u": "Tributación Indirecta Planificación Tributaria Auditoria Tributaria", "h": 8, "a": "Profesor"}, {"n": "Irwing Morillo", "g": ["Especialista en Gerencia Tributaria", "Licenciado en Contaduría Pública"], "u": "Planificación Tributaria Problemas Tributarios Venezolanos e Internacionales Auditoria Tributaria", "h": 8, "a": "Profesor"}, {"n": "Freddy Pina", "g": ["Especialista en Gerencia Tributaria", "Licenciado en Administración Comercial"], "u": "Tributación Aduanera Régimen Aduanero Planificación Estratégica y Operativa Aduanas y Comercio Exterior Tópicos de Aduanas", "h": 8, "a": "Profesor"}, {"n": "Francisco Lozada", "g": ["Especialista en Gerencia Tributaria", "Abogado"], "u": "Principios Jurídicos Tributarios Teoría General del Tributos", "h": 8, "a": "Profesor"}, {"n": "Javier Colmenares", "g": ["Especialista en Gerencia Tributaria", "Magister en Administración de Empresas. Mención Gerencia", "Licenciado en Contaduría Pública"], "u": "Tributación Directa Tributación Indirecta Auditoria Tributaria ", "h": 8, "a": "Profesor"}, {"n": "Freddy Gamarra", "g": ["Especialista en Gerencia Tributaria", "Magister en Administración de Empresas. Mención Gerencia", "Licenciado en Contaduría Pública"], "u": "Tributación Municipal y Local Descentralización Fiscal", "h": 8, "a": "Profesor"}, {"n": "José Ignacio Díaz", "g": ["Doctor en Economía", "Magister en Administración de Negocios", "Economista"], "u": "Teoría y Política Fiscal Auditoria Tributaria", "h": 8, "a": "Profesor"}, {"n": "Wilfredo Camacaro", "g": ["Doctor en Ciencias Administrativas", "Magister en Economía de Empresas", "Economista"], "u": "Teoría y Política Fiscal", "h": 8, "a": "Profesor"}, {"n": "Andrés León", "g": ["Doctor en Derecho", "Abogado"], "u": "Principios Jurídicos Tributarios Problemas Tributarios Venezolanos e Internacionales", "h": 8, "a": "Profesor"}, {"n": "Eduardo Guevara", "g": ["Especialista en Derecho Financiero", "Abogado"], "u": "Tributación Municipal y Local Descentralización Fiscal", "h": 8, "a": "Profesor"}, {"n": "Guillermo Urdaneta", "g": ["Especialista en Gerencia Tributaria", "Abogado"], "u": "Teoría y Política Fiscal Teoría General del Tributos", "h": 8, "a": "Profesor"}, {"n": "Gladys Maribel Guillen", "g": ["Doctora en Ciencias de la Educación", "Magister en Investigación Educativa", "Licenciada en Educación"], "u": "Seminarios de Investigación Ética y Tributación", "h": 8, "a": "Coordinadora de Línea de investigación Procesos y Productos de Investigación Profesor"}, {"n": "Adrian Pacheco", "g": ["Especialista en Gerencia Tributaria", "Magister en Administración de Empresas. Mención Gerencia", "Abogado"], "u": "Ética y Tributación Tributos Parafiscales", "h": 8, "a": "Profesor"}, {"n": "Wilman Ríos", "g": ["Especialista en Gerencia Tributaria", "Abogado"], "u": "Derecho Procesal Tributario Derecho Administrativo Tributario", "h": 8, "a": "Profesor"}, {"n": "Amelia Escalona", "g": ["Doctora en Ciencias Administrativas", "Magister en Administración de Empresas. Mención Gerencia", "Licenciada en Administración Comercial"], "u": "Seminarios de Investigación Control de Gestión Tributaria Planificación Estratégica y Operativa", "h": 8, "a": "Profesor"}, {"n": "José Manuel Cáceres", "g": ["Especialista en Gerencia Tributaria", "Licenciado en Administración Comercial"], "u": "Problemas Tributarios Venezolanos e Internacionales Tributos Parafiscales", "h": 8, "a": "Profesor"}, {"n": "Dhennys Tapia", "g": ["Especialista en Gerencia Tributaria", "Abogado"], "u": "Derecho Procesal Tributario Derecho Administrativo Tributario", "h": 8, "a": "Profesor"}], "diag": ["Más del 68,8% de los ingresos del tesoro nacional provino de la recaudación tributaria, según cifras del SENIAT citadas en el documento (2015–2016).", "Desde alrededor del año 2000, la política fiscal se orientó a contribuciones parafiscales que recaen sobre ciertos contribuyentes.", "Persisten la desconfianza en la relación fisco-contribuyente, la evasión, la elusión y otros ilícitos (Villalba, 2008).", "Las reformas del Código Orgánico Tributario, ISLR, IVA y Aduanas vigentes desde 2015 exigen profesionales capaces de interpretarlas.", "Hace falta pasar de la «ley castigo» a una cultura tributaria de cumplimiento voluntario."], "ctx": ["<b>Sede.</b> Edificio de Postgrado e Investigación de la FaCES, Av. Salvador Allende, parroquia Bárbula, municipio Naguanagua, estado Carabobo.", "<b>Alcance regional.</b> La visión del programa apunta a impulsar nuevas políticas de gestión pública y privada en la zona central del país.", "<b>Participantes de otros estados.</b> El horario sabatino se aprobó para quienes no pueden estudiar entre semana y para aspirantes de estados distintos al área de influencia de la Universidad de Carabobo (Consejo de Postgrado FaCES, sesión N.º 015).", "<b>Empresas e instituciones.</b> La modalidad In Company lleva la formación a las instalaciones de organizaciones públicas o privadas que la soliciten (Consejo de Postgrado FaCES, sesión N.º 074 del 09-12-2016)."], "pts": [{"n": 1, "name": "Valencia", "g": 1, "host": true, "d": "bl", "t": "Valencia: sede del programa, Campus Bárbula (Naguanagua)"}, {"n": 2, "name": "Maracay", "g": 3, "d": "b", "t": "Maracay, Aragua"}, {"n": 3, "name": "Puerto Cabello", "g": 2, "d": "a", "t": "Puerto Cabello, Carabobo"}, {"n": 4, "name": "San Carlos", "g": 8, "d": "b", "t": "San Carlos, Cojedes"}, {"n": 5, "name": "San Felipe", "g": 5, "d": "a", "t": "San Felipe, Yaracuy"}, {"n": 6, "name": "Barquisimeto", "g": 6, "d": "b", "t": "Barquisimeto, Lara"}, {"n": 7, "name": "Caracas", "g": 4, "d": "a", "t": "Caracas, Distrito Capital"}], "adm": [["Régimen", "Cuatrimestral: cinco cuatrimestres de 12 semanas, más el curso introductorio"], ["Cohorte", "Hasta 25 participantes; dos cohortes al año"], ["Coordinación", "Comisión Coordinadora de 3 a 5 docentes investigadores, adscrita a la Dirección de Postgrado FaCES. Planifica, coordina, supervisa y evalúa, y acompaña al estudiante de la preinscripción al egreso"], ["Equivalencia", "Por estudios en otras instituciones; la decide el Consejo Universitario; no más del 50% de los créditos"], ["Convalidación", "Por estudios en la UC; la decide la Comisión Coordinadora; exige al menos 75% de coincidencia de contenidos"], ["Trabajo de grado", "No es objeto de equivalencia ni de convalidación"], ["Evaluación", "Continua; cada facilitador socializa su sistema de evaluación al inicio del curso"], ["Certificación", "Certificado de Competencias por cada módulo aprobado"], ["Plataforma", "Moodle de la FaCES"]], "sede": [["Ubicación", ["Edificio de Postgrado e Investigación de la FaCES", "Av. Salvador Allende, parroquia Bárbula, municipio Naguanagua, Carabobo"]], ["Aulas", ["30 aulas teóricas de 20 a 100 alumnos, una de ellas para alumnos con discapacidad", "2 aulas tipo seminario de 100 alumnos (12 × 6 m)", "Algunas aulas del tercer piso se comparten con pregrado"]], ["Recursos", ["Biblioteca o centro de información y documentación", "Equipos y espacios para el programa", "Plataforma virtual Moodle"]]], "carr": ["Administración Comercial", "Administración de Empresas", "Administración Pública", "Contaduría Pública", "Ciencias Fiscales", "Economía", "Derecho", "Áreas afines"], "ap": [["Preinscripción", "La Dirección de Postgrado publica el inicio del proceso y los requisitos."], ["Consignación de recaudos", "El aspirante presenta su solicitud ante la Dirección de Asuntos Estudiantiles de Postgrado."], ["Revisión de credenciales", "Se verifican la formación profesional, la experiencia laboral y su vínculo con el programa."], ["Entrevista personal", "Con la Comisión Coordinadora; es cualitativa y sin valor ponderativo."], ["Prueba de conocimiento", "Prueba en el área tributaria, según el perfil de ingreso."], ["Lista de admitidos", "La Comisión del programa la considera y la Dirección de Postgrado la formaliza."], ["Inscripción", "Se formaliza ante la Dirección de Asuntos Estudiantiles."], ["Curso introductorio", "Los admitidos lo cursan y deben aprobarlo antes del primer cuatrimestre."]], "docs": ["Dos copias de la cédula de identidad, o del pasaporte con visa de transeúnte", "Dos copias en fondo negro del título de pregrado certificado", "Dos copias de las calificaciones certificadas", "Tres fotografías tipo carnet", "Currículum vitae con soportes", "Anteproyecto de investigación en una línea del programa", "Comprobante de pago del arancel de admisión", "Títulos extranjeros legalizados y, si no están en español, traducidos"], "crit": ["Formación profesional y experiencia laboral", "Vínculo y complementariedad con el programa", "Tres años de experiencia en el área fiscal, o cursos de formación en tributos", "Resultado de la prueba de conocimiento", "Entrevista personal"], "road": [["Ingreso", "Según la convocatoria", ["Preinscripción y recaudos", "Credenciales, entrevista y prueba"]], ["Curso introductorio", "176 h según el documento", ["Ética y Tributación", "Metodología de Investigación e Innovación", "Plataforma virtual y TIC", "Tópico de actualidad"]], ["Cuatrimestres 1 a 5", "5 cuatrimestres de 12 semanas", ["Fundamentos y gestión tributaria", "Seminarios de Investigación I y II", "Electivas I y II"]], ["Trabajo de grado", "Inscripción en un máximo de 4 años desde el inicio", ["Proyecto decidido en 30 días hábiles", "Tutor y asesor metodológico", "Jurado de tres miembros"]]], "eco": [["Matrícula", ["Hasta 25 participantes por cohorte", "Dos cohortes al año", "Un becado por cohorte"]], ["Ingresos", ["Matrícula al inicio y pago por cuatrimestre", "Montos en función del valor anual de la unidad tributaria", "Aporte de la Facultad de Ciencias Económicas y Sociales"]], ["Egresos y financiamiento", ["Pago a facilitadores y otros gastos del programa", "16 facilitadores ordinarios más profesores invitados", "Partida especial de la Dirección de Postgrado FaCES"]]], "obs": ["El documento alterna «Especialización» y «Maestría»: la portada dice «Rediseño del programa de Especialización en Gerencia Tributaria», mientras la ficha y el título a otorgar indican Maestría y Magíster Scientiarum.", "Los requisitos de egreso citan el artículo 79 del Reglamento, que regula el grado de especialista (mínimo 24 UC), no el de magíster.", "El curso introductorio se declara de 176 horas, pero sus cuatro unidades suman 160 h; además, Plataforma Virtual y TIC figura con 24 h en el texto y 32 h en la tabla.", "El texto del módulo de investigación ubica el Seminario I en el segundo cuatrimestre y el trabajo de grado en el cuarto; la tabla del plan lo ubica en el cuarto y quinto cuatrimestres.", "Las fichas de las unidades curriculares tienen vacíos los campos de código, horas teóricas, prácticas y autodirigidas.", "El estudio económico no tiene montos de matrícula ni de unidad crédito, y la sección de ingresos y egresos está incompleta.", "El texto indica 16 facilitadores ordinarios; el cuadro de personal docente lista 23 personas, con numeración repetida al final (dos filas con el n.º 14).", "La numeración de secciones se repite (dos secciones 10 y dos 12) y no coincide con el índice.", "El diagnóstico usa cifras de recaudación de 2015 y 2016; convendría actualizarlas al contexto de 2026, incluida la reforma de hidrocarburos de enero de 2026.", "Varias secciones de la Especialización (permanencia, administración, infraestructura) conservan el nombre «Especialización en Gerencia Tributaria (antes Gerencia Fiscal)».", "El índice anuncia una sección 8, «Relación del plan de estudios con el perfil del egresado», que no aparece en el cuerpo del documento."], "cred": "Autoridades: Jessy Divo (Rectora), Ulises Rojas (Vicerrector Académico), José A. Ferreira (Vicerrector Administrativo), Pablo Aure (Secretario), Dr. Benito Hamidian (Decano de FaCES), Dr. Leonardo Villalba (Director de Postgrado de FaCES). Comisión redactora: Dr. Leonardo Villalba. Asesoría curricular: Prof. Omaira Naveda, Prof. Mayra Naveda, Lic. MSc. Maurvi Pérez. Apoyo académico-administrativo: Lic. MSc. Yudany Mora, Lic. Yadira Díaz."};
+const GEO = {"W": 1000, "H": 840, "ve": "M889,238.3L881,240.6L881,238.8L883.1,235.6L887.3,234.8L889,233.6L891.6,232.9L893.1,233L894.8,233.9L890.9,235.7ZM685.1,102.1L687.3,111L686.5,112.7L680.5,118.8L675.4,119.1L671.3,119L668.1,117.8L664,113.9L660.1,115.1L650.4,113.6L647.8,112.3L651.4,107.5L658.2,105.5L660.6,105.1L662.5,108.1L667.4,110.7L673,110.9L674.4,106.4L682.2,99.6ZM593.2,117.5L589.6,119L583,117.5L579.6,115.3L581.8,112.8L587.1,112.8L592.2,115.8ZM877.1,256.8L873,258.2L872.2,251.3L873.4,249.6L880.7,244L882.7,243L884.1,244.1L883.6,245.7L887,248.1L886.3,251.2L882.4,254.6ZM943,278.5L955.6,295.1L955.9,296.9L954.4,299L946.7,302.9L945,304.9L942.1,312.2L932.4,316.3L925.6,321.3L921,325.8L918.5,327.5L909.6,328.6L906.7,331.3L903.3,339.8L900.6,343.2L895.7,347.4L895.7,350L902.3,359.2L903.5,362L901.3,366.3L901.6,369.5L905,373.2L909.1,374L913,372.5L917.8,372.6L921,373.6L922.4,374.7L922.7,377.5L920.5,383.5L917.6,387.5L904.7,393.4L899.1,397L896,399.6L889,398.1L885.3,398.3L882.7,400.3L881,401.9L876.4,402.4L869.8,403.3L867.1,404.5L865,407.4L863.3,411.7L864.7,416.7L866.7,421.3L866.7,425.4L868.1,437.1L866.2,439.8L861.8,442.9L856.5,448.3L850.7,455.7L851.6,457.9L865.7,473.6L880,489.6L894.3,505.6L896.2,506.3L898.9,508.2L901.6,513.7L903.5,519.5L903.5,522.6L902.1,526.5L898.4,530.9L894.3,534.4L888.2,537.5L883.1,540.4L879.3,547.9L876.6,550.6L874.4,551.7L870.1,552.7L862.8,552.5L857.9,551.8L852.1,557.6L844.6,559.7L839.5,567.3L821.6,573.5L804.1,578.2L799.3,580.2L781.8,576.2L777.7,577.4L772.8,581.1L768.5,583.9L764.8,584L761.7,585.6L759.8,590.8L758.1,608.9L751.8,614.2L744.2,614.2L739.1,607.9L733.1,603.3L722.4,592L719.5,590.6L716.6,590.6L706.7,593.9L702.1,592.5L698.2,590.7L691.9,591.3L680.7,591.4L673.5,591.5L670.1,588.5L666.7,582.3L664.5,580.1L661.8,578.2L657.7,577.2L639.5,577.4L636.1,577.4L633.5,576.1L630.1,570.8L626.2,568.2L621.8,568.1L619.9,571L627.6,580.8L629.8,585.9L636.6,593.5L656.2,609.6L659.9,614.6L659.6,621.1L659.4,631L660.1,640.4L665.2,653.8L672.2,667.7L674.2,676.3L673,682.8L671.5,686.3L671.8,687.8L673.2,689.2L680,691.2L694.3,692.4L702.8,692.4L716.1,693.9L717.1,698.7L715.6,706.6L713.2,711.2L711,712.5L703.8,713.5L696.2,718.4L685.3,723.2L679,723.8L676.6,724.8L674.4,726.3L672.5,728L670.3,737L667.1,747.3L661.1,753.3L654.3,758.3L647.5,758.9L642.2,758.6L639.5,760L635.6,764.1L630.1,769.2L625.7,771.9L619.9,771.7L613.6,774.2L605.8,778.3L600.5,781.7L596.1,787.6L589.8,793.6L583.3,797.8L580.1,803.1L575.8,809.8L570.2,810L569.7,806L572.4,799.6L569.5,794L564.1,790.9L561.7,790.1L559.3,790.5L553,793.2L545.2,798.2L540.4,801.8L536.2,803.5L527.3,805L520,805.7L516.8,804.6L511.3,801L498.4,789.5L481.2,774L480,769.4L480.7,764.9L477.6,758.1L475.6,751L474.2,748.5L473.7,743.2L469.8,733.5L466.9,725.7L464,721.6L465.2,718.2L464,714.8L461.8,712L458.4,703.1L459.6,699.3L458.7,695.4L455.8,692.7L451.9,689.9L446.5,683.9L440,678.3L436.8,676L434.7,675.1L432.7,669.8L431.3,668.1L427.9,667.7L421.3,665.4L415,668.1L414.8,664L416.7,661.5L438.3,641.6L449,632.4L450.2,631.1L451.2,629L451.9,626.2L449.5,622.9L439.3,607.6L435.6,604.8L432.2,602.3L428.4,595.9L423.5,580.9L420.1,573.4L419.2,567.6L419.4,561.1L417.9,556L415.3,552.5L415.3,541.8L417.9,523.9L418.7,510.3L417.2,500.9L419.9,493.8L426.2,488.9L429.6,481.4L430.3,471.3L434.2,462.8L441,456.3L443.4,449.8L441.2,443.4L440.5,439.3L434.7,435.2L424,432.3L415,431.9L409.7,435.2L395.9,438.1L373.8,441L355.9,441L342.3,438.1L332.1,439.1L325.1,443.8L320.2,444.8L317.3,442.3L314.2,441.6L309.3,443.2L308.6,442.4L298.2,429.8L288.5,418L277.3,404.1L264.5,388L262.1,387L258.2,387.1L252.9,387.3L244.9,385.7L239.3,383.3L234.7,381.1L226.7,378.1L221.1,377.7L216.2,378.5L202.7,384.1L194.9,384.7L188.9,384.8L172.6,382L161.7,381.5L148.9,383.4L143.5,384.5L135.8,381.5L130.4,377.2L125.6,366.8L122.2,358.7L116.1,357L109.6,355.6L106.4,352.9L104.5,348.2L104,342.2L104.5,332.3L105.2,328.8L106.2,318.2L109.8,312.7L112,310L111.8,305.5L109.8,296.4L108.1,289.9L100.9,282.6L91.4,273.2L87.3,258.1L82.4,240.3L78.8,238.5L75.2,239.5L71.5,238.5L68.1,231.4L65,230.1L59.6,232.6L55.8,234.5L46.1,236.3L44.1,234.5L44.9,232.3L49,225.9L53.8,217.6L59.4,210L64.5,202.2L68.4,193.9L71,177.5L72.7,166.1L77.6,145.9L86.3,129.7L89.7,122.3L97.7,112.6L101.3,107.3L106.2,103.2L119.5,97.6L135.3,69.7L138.9,65.2L155.2,61.1L167.5,57.8L176.5,54.5L179.6,52.6L182.1,51.8L179.9,55.1L175.5,59.2L170.7,61.7L145,68L142.3,69.3L139.2,71.9L139.2,77.9L139.6,82.5L147.4,97.9L150.3,101.7L160.2,110.1L158.1,111.3L154.2,111.4L157.1,122.3L163.2,129.8L163.4,134.5L158.8,149.1L150.1,157.9L144,168.1L139.2,172.1L128.5,192.1L136.7,204.1L137.7,210L144.7,218.6L149.3,221.4L152.2,224.9L150.8,230.7L153.7,238.7L157.3,242.8L161.7,244.5L167.3,244.5L183.5,239.3L187.2,236.9L189.6,232.6L197.8,224L198.3,213L200,199.6L198.1,190.9L189.6,178.6L185.9,169.7L177.5,161.5L172.4,147.4L170.2,143L168.7,137L166.8,126.1L172.4,122.3L171.9,113.5L185.7,111L215.5,96.7L234.2,93L255.3,85.4L260.1,81.6L264.2,75.4L267.6,74.6L278.5,80.5L283.9,78.5L286.1,73.8L283.2,64.9L276.9,64.9L257.9,68.1L256,64.3L256,60.8L251.6,50.2L254.3,42.1L257.2,35.5L262.6,32.9L270.6,30L276.6,34.4L280.2,38.6L282.2,42.6L283.6,53.5L286.8,64.6L290.2,72.3L295.8,78.1L299.9,77.7L302.8,76.7L322.4,75.4L334.5,79.3L349.8,81.4L364.1,89.8L378.7,99.9L382.3,107.5L383.8,114.5L387.2,119.2L383.8,124.1L385.5,132.3L389.8,140.5L396.1,145.8L414.1,147.2L433.7,143.6L464,140.4L473.7,137.7L523.6,136.3L533.1,140.2L534.1,144.1L534.1,147.2L550.3,161.9L563.4,163.8L574.5,168.6L586.2,171.2L598.8,174.8L606.1,174.3L611.4,173L617.7,172.7L662.3,148.1L686.1,148.9L689.7,147.2L692.8,145.1L684.1,141.3L664.2,139.8L658.2,142.3L654.8,136L661.3,136.3L683.4,134.1L708.8,135.4L729.4,130.9L739.9,130.2L745.7,131.1L762.2,128.2L793.2,131.6L817.7,128.8L814.8,132.8L806.8,135.3L793.9,136.1L784,142.1L762.9,141L748.1,143.2L752.7,144.8L752.7,150.9L754.9,152.2L756.8,152.2L761.9,156.7L763.4,159.7L765.1,166L762.7,172.6L759.8,175.7L765.8,174.6L769.2,171.6L768.7,168.3L769.2,164.7L772.6,165.9L774.8,167.5L782.5,185.1L787.9,194.3L789.3,194L790.5,193.6L792.2,191.9L794.7,187.6L796.8,190.3L798.1,191.4L799.3,191.7L798.1,187.7L799.5,182.7L799,180.9L801.4,180.6L804.4,181.2L808.5,182.6L815.8,188.4L820.6,194.5L820.8,197.8L822.8,199.7L825.7,201.6L827.4,204.7L827.6,199.8L825.7,196.2L825.2,192.2L834.9,192.1L837.3,186.7L842.4,190L856,204.5L861.1,207L876.1,209.9L885.3,216.9L890.9,223.1L887.5,229.8L878.8,233.1L875.4,237.2L873.2,241.3L873.2,245.4L870.5,250.1L870.3,251.8L868.6,258.4L865,266.5L860.4,275L835.1,275.2L841.4,278.7L847,281.3L856.5,288L863.8,282.7L874.4,282.3L886.1,276.5L890.4,275.6L911.7,278.7L917.1,274.4L921.2,273.1L932.8,273.9Z", "nb": ["M893.3,98.8L889.7,99.5L890.2,96.7L896.5,92L906.4,88.9L908.8,88.7L907.4,92.9ZM876.1,170.4L865.2,174.2L836.6,175.1L825,173.7L816,174.8L832.2,166.4L834.2,162.9L841.2,162.2L843.4,161.1L845.6,142.7L844.6,138.2L843.4,135.8L840.5,134L834.2,131.6L833,130.3L837.1,128.3L845.6,127.2L851.9,125L865.2,124.5L871.5,122.6L882.4,122L877.1,130.4L874.7,133.6L875.6,141.4L874.4,146.5L875.9,153L879,157.4L876.8,161.6L876.6,168Z", "M854.3,-5.7L853.8,-5.6L853.1,-5.8L853.3,-6L854.1,-6.2L854.3,-6.6L854.3,-7.2L854.3,-8L854.8,-8.3L855.3,-8.4L855.5,-8.2L855.8,-7.5L855.3,-7L855,-6.6L854.8,-6Z", "M277.6,11.2L277.8,13.1L274.7,12.1L270.6,7.9L266.4,4.6L267.4,1.2L268.4,0L272.7,3.2L276.9,9.2Z", "M354.9,38.2L351.5,39.2L338.4,32.5L327.8,21.7L327.5,16.1L330.2,16.6L333.1,18.8L337.2,26.4L349.8,31.4Z", "M1020,774.6L1017.2,772.2L1013.8,768.5L1004.8,765.8L996.1,763.7L990.3,757.7L988.8,754.8L986.2,753.5L979.4,746.4L975.5,741.8L971.4,740.7L966.8,738.7L966.8,735.4L966.5,732.2L964.6,731L961.7,730.1L960.7,728.4L961,724.2L961.4,713.4L960.7,703.1L954.4,699.6L951.7,697.1L946.9,681.9L944.7,675.1L944.5,670L946.2,654.9L947.9,648.3L952.7,635.1L955.6,630.7L955.9,627.4L955.4,623.1L953.9,614.6L962.4,609.2L965.8,607L966.5,603.5L970.9,598.9L972.8,594.6L974.5,591.2L974.1,589.4L972.1,588.4L969.7,585.2L965.1,576L963.4,574.1L961.9,571.5L962.7,567.4L964.4,562.9L964.1,561.1L961.4,558.6L955.4,554.6L950.5,554.4L946.7,552.9L941.1,552.7L936.7,552.3L934.3,550.8L934.8,548.3L935.7,546.4L939.6,541.7L942.1,536.8L942.5,531.9L943.3,525.4L944.2,519.9L945,513.6L938.9,509.5L937.2,506.1L934.8,503.1L932.1,503.1L928,501.8L921.7,505.7L916.6,505L913.2,506.5L905.4,506.2L900.4,504.3L894.3,505.6L894.3,505.6L880,489.6L865.7,473.6L851.6,457.9L850.7,455.7L856.5,448.3L861.8,442.9L866.2,439.8L868.1,437.1L866.7,425.4L866.7,421.3L864.7,416.7L863.3,411.7L865,407.4L867.1,404.5L869.8,403.3L876.4,402.4L881,401.9L882.7,400.3L885.3,398.3L889,398.1L896,399.6L899.1,397L904.7,393.4L917.6,387.5L920.5,383.5L922.7,377.5L922.4,374.7L921,373.6L917.8,372.6L913,372.5L909.1,374L905,373.2L901.6,369.5L901.3,366.3L903.5,362L902.3,359.2L895.7,350L895.7,347.4L900.6,343.2L903.3,339.8L906.7,331.3L909.6,328.6L918.5,327.5L921,325.8L925.6,321.3L932.4,316.3L942.1,312.2L945,304.9L946.7,302.9L954.4,299L955.9,296.9L955.6,295.1L943,278.5L945.4,279.6L955.1,290.5L960.7,292.8L961.7,292.8L961.7,290L966.8,291.2L979.4,298.6L998.1,310.8L1020,330.1L1020,774.6Z", "M828.6,41.5L824.2,41.7L825.9,39.2L826.4,34.8L828.8,29.5L832.5,25.9L836.1,26.9L834.7,38.6Z", "M-20,118L-18.7,114.2L-13.3,103.8L-11.9,92.8L-8.2,89L-2.4,87.7L7.5,89.8L15.3,92.1L23.3,92.4L47.8,90.8L87.5,62.1L106.2,55.9L117.6,50L125.1,38.1L127,29.3L132.4,25.9L138.2,25.9L140.9,23.8L141.6,21L155.4,13.4L163.4,12.4L170.2,12.5L185.9,19.2L193,31L194.2,39.1L184.5,47.9L182.1,51.8L182.1,51.8L179.6,52.6L176.5,54.5L167.5,57.8L155.2,61.1L138.9,65.2L135.3,69.7L119.5,97.6L106.2,103.2L101.3,107.3L97.7,112.6L89.7,122.3L86.3,129.7L77.6,145.9L72.7,166.1L71,177.5L68.4,193.9L64.5,202.2L59.4,210L53.8,217.6L49,225.9L44.9,232.3L44.1,234.5L46.1,236.3L55.8,234.5L59.6,232.6L65,230.1L68.1,231.4L71.5,238.5L75.2,239.5L78.8,238.5L82.4,240.3L87.3,258.1L91.4,273.2L100.9,282.6L108.1,289.9L109.8,296.4L111.8,305.5L112,310L109.8,312.7L106.2,318.2L105.2,328.8L104.5,332.3L104,342.2L104.5,348.2L106.4,352.9L109.6,355.6L116.1,357L122.2,358.7L125.6,366.8L130.4,377.2L135.8,381.5L143.5,384.5L148.9,383.4L161.7,381.5L172.6,382L188.9,384.8L194.9,384.7L202.7,384.1L216.2,378.5L221.1,377.7L226.7,378.1L234.7,381.1L239.3,383.3L244.9,385.7L252.9,387.3L258.2,387.1L262.1,387L264.5,388L277.3,404.1L288.5,418L298.2,429.8L308.6,442.4L309.3,443.2L314.2,441.6L317.3,442.3L320.2,444.8L325.1,443.8L332.1,439.1L342.3,438.1L355.9,441L373.8,441L395.9,438.1L409.7,435.2L415,431.9L424,432.3L434.7,435.2L440.5,439.3L441.2,443.4L443.4,449.8L441,456.3L434.2,462.8L430.3,471.3L429.6,481.4L426.2,488.9L419.9,493.8L417.2,500.9L418.7,510.3L417.9,523.9L415.3,541.8L415.3,552.5L417.9,556L419.4,561.1L419.2,567.6L420.1,573.4L423.5,580.9L428.4,595.9L432.2,602.3L435.6,604.8L439.3,607.6L449.5,622.9L451.9,626.2L451.2,629L450.2,631.1L449,632.4L438.3,641.6L416.7,661.5L414.8,664L415,668.1L421.3,665.4L427.9,667.7L431.3,668.1L432.7,669.8L434.7,675.1L436.8,676L440,678.3L446.5,683.9L451.9,689.9L455.8,692.7L458.7,695.4L459.6,699.3L458.4,703.1L461.8,712L464,714.8L465.2,718.2L464,721.6L466.9,725.7L469.8,733.5L473.7,743.2L474.2,748.5L475.6,751L477.6,758.1L480.7,764.9L480,769.4L481.2,774L468.4,777L467.4,776.6L466.7,774.8L466.9,762.1L466.9,747.6L464.7,741.6L458.9,732.1L451.4,719.5L449.2,715.9L445.8,713.8L441.9,713.5L439.3,714.3L435.4,716.7L431.8,719.3L425,726.9L417.9,735.8L413.8,737.7L409.9,738.6L406.3,738.3L403.4,735.9L400.2,731.1L396.9,724.6L392.5,722.5L390.8,724.5L389.3,728.3L388.4,732L391.3,736.8L393.7,740.5L389.3,740.4L375.8,740.4L359.8,740.4L344,740.4L329.9,740.4L316.6,740.4L311.5,740.1L306.4,738L301.6,736.9L299.2,737L294.3,739.1L288.5,739.5L284.4,741.5L281,741.2L281,752.4L281,768.1L280.7,785L284.4,783.7L287.5,783.8L289.9,785L296.5,784L299.9,784.5L303.3,785L306.4,785.1L308.4,786.4L311,786.1L313.9,784.6L317.1,785.6L320.7,787.9L323.2,791.5L325.1,795.9L327.3,798.2L327,802.3L327,805.6L326.3,808.4L327.3,810.1L327.8,812L327.8,813L326.5,813.5L323.9,813.9L321,814.2L319,814.1L317.6,812.5L316.1,812.2L313.9,812.5L311.8,811.4L309.8,809.3L306.4,807.2L302.8,808.1L300.1,809.2L297.5,810.5L295.3,811.9L292.9,811.5L289.7,812.6L287.3,814.2L283.9,815.4L280.2,816.1L275.9,816.7L271.8,816.9L267.2,817.4L266.9,826.2L266.4,843.6L266.2,855.1L266.2,860L-20,860Z", "M266.2,860L266.2,855.1L266.4,843.6L266.9,826.2L267.2,817.4L271.8,816.9L275.9,816.7L280.2,816.1L283.9,815.4L287.3,814.2L289.7,812.6L292.9,811.5L295.3,811.9L297.5,810.5L300.1,809.2L302.8,808.1L306.4,807.2L309.8,809.3L311.8,811.4L313.9,812.5L316.1,812.2L317.6,812.5L319,814.1L321,814.2L323.9,813.9L326.5,813.5L327.8,813L327.8,812L327.3,810.1L326.3,808.4L327,805.6L327,802.3L327.3,798.2L325.1,795.9L323.2,791.5L320.7,787.9L317.1,785.6L313.9,784.6L311,786.1L308.4,786.4L306.4,785.1L303.3,785L299.9,784.5L296.5,784L289.9,785L287.5,783.8L284.4,783.7L280.7,785L281,768.1L281,752.4L281,741.2L284.4,741.5L288.5,739.5L294.3,739.1L299.2,737L301.6,736.9L306.4,738L311.5,740.1L316.6,740.4L329.9,740.4L344,740.4L359.8,740.4L375.8,740.4L389.3,740.4L393.7,740.5L391.3,736.8L388.4,732L389.3,728.3L390.8,724.5L392.5,722.5L396.9,724.6L400.2,731.1L403.4,735.9L406.3,738.3L409.9,738.6L413.8,737.7L417.9,735.8L425,726.9L431.8,719.3L435.4,716.7L439.3,714.3L441.9,713.5L445.8,713.8L449.2,715.9L451.4,719.5L458.9,732.1L464.7,741.6L466.9,747.6L466.9,762.1L466.7,774.8L467.4,776.6L468.4,777L481.2,774L481.2,774L498.4,789.5L511.3,801L516.8,804.6L520,805.7L527.3,805L536.2,803.5L540.4,801.8L545.2,798.2L553,793.2L559.3,790.5L561.7,790.1L564.1,790.9L569.5,794L572.4,799.6L569.7,806L570.2,810L575.8,809.8L580.1,803.1L583.3,797.8L589.8,793.6L596.1,787.6L600.5,781.7L605.8,778.3L613.6,774.2L619.9,771.7L625.7,771.9L630.1,769.2L635.6,764.1L639.5,760L642.2,758.6L647.5,758.9L654.3,758.3L661.1,753.3L667.1,747.3L670.3,737L672.5,728L674.4,726.3L676.6,724.8L679,723.8L685.3,723.2L696.2,718.4L703.8,713.5L711,712.5L713.2,711.2L715.6,706.6L717.1,698.7L716.1,693.9L702.8,692.4L694.3,692.4L680,691.2L673.2,689.2L671.8,687.8L671.5,686.3L673,682.8L674.2,676.3L672.2,667.7L665.2,653.8L660.1,640.4L659.4,631L659.6,621.1L659.9,614.6L656.2,609.6L636.6,593.5L629.8,585.9L627.6,580.8L619.9,571L621.8,568.1L626.2,568.2L630.1,570.8L633.5,576.1L636.1,577.4L639.5,577.4L657.7,577.2L661.8,578.2L664.5,580.1L666.7,582.3L670.1,588.5L673.5,591.5L680.7,591.4L691.9,591.3L698.2,590.7L702.1,592.5L706.7,593.9L716.6,590.6L719.5,590.6L722.4,592L733.1,603.3L739.1,607.9L744.2,614.2L751.8,614.2L758.1,608.9L759.8,590.8L761.7,585.6L764.8,584L768.5,583.9L772.8,581.1L777.7,577.4L781.8,576.2L799.3,580.2L804.1,578.2L821.6,573.5L839.5,567.3L844.6,559.7L852.1,557.6L857.9,551.8L862.8,552.5L870.1,552.7L874.4,551.7L876.6,550.6L879.3,547.9L883.1,540.4L888.2,537.5L894.3,534.4L898.4,530.9L902.1,526.5L903.5,522.6L903.5,519.5L901.6,513.7L898.9,508.2L896.2,506.3L894.3,505.6L900.4,504.3L905.4,506.2L913.2,506.5L916.6,505L921.7,505.7L928,501.8L932.1,503.1L934.8,503.1L937.2,506.1L938.9,509.5L945,513.6L944.2,519.9L943.3,525.4L942.5,531.9L942.1,536.8L939.6,541.7L935.7,546.4L934.8,548.3L934.3,550.8L936.7,552.3L941.1,552.7L946.7,552.9L950.5,554.4L955.4,554.6L961.4,558.6L964.1,561.1L964.4,562.9L962.7,567.4L961.9,571.5L963.4,574.1L965.1,576L969.7,585.2L972.1,588.4L974.1,589.4L974.5,591.2L972.8,594.6L970.9,598.9L966.5,603.5L965.8,607L962.4,609.2L953.9,614.6L955.4,623.1L955.9,627.4L955.6,630.7L952.7,635.1L947.9,648.3L946.2,654.9L944.5,670L944.7,675.1L946.9,681.9L951.7,697.1L954.4,699.6L960.7,703.1L961.4,713.4L961,724.2L960.7,728.4L961.7,730.1L964.6,731L966.5,732.2L966.8,735.4L966.8,738.7L971.4,740.7L975.5,741.8L979.4,746.4L986.2,753.5L988.8,754.8L990.3,757.7L996.1,763.7L1004.8,765.8L1013.8,768.5L1017.2,772.2L1020,774.6L1020,860Z"], "pts": [{"n": 1, "x": 404.9, "y": 165.8}, {"n": 2, "x": 398.8, "y": 146.7}, {"n": 3, "x": 432.5, "y": 162.4}, {"n": 4, "x": 480.9, "y": 146}, {"n": 5, "x": 355.7, "y": 156.2}, {"n": 6, "x": 316.6, "y": 174.7}, {"n": 7, "x": 257.4, "y": 61.6}, {"n": 8, "x": 366.5, "y": 202.7}, {"n": 9, "x": 288.4, "y": 245.1}], "extra": [{"name": "Maracaibo", "x": 160.4, "y": 135}, {"name": "Barcelona", "x": 632.5, "y": 170.6}, {"name": "Ciudad Guayana", "x": 765.8, "y": 295.5}, {"name": "Mar Caribe", "x": 472.9, "y": 21.6}]};
+const $ = s => document.querySelector(s);
+const MC = ["var(--m1)", "var(--m2)", "var(--m3)", "var(--m4)"];
+let sel = "TGT", mod = null;
+
+$("#filters").innerHTML = `<button class="chip" data-m="" aria-pressed="true">Todos los módulos</button>` + D.mods.map((m, i) => `<button class="chip" data-m="${i}" aria-pressed="false"><i style="background:${MC[i]}"></i>${m.n}</button>`).join("");
+$("#intro").innerHTML = `<div class="lb">Curso introductorio</div>` + D.intro.map(x => `<div class="x"><b>${x[1]}</b>${x[0]}</div>`).join("");
+$("#grid").innerHTML = [1, 2, 3, 4, 5].map(q => { const cs = D.ucs.filter(u => u.q === q); return `<div class="col"><h3>${q}.º cuatrimestre</h3><div class="cu">${cs.reduce((a, u) => a + u.uc, 0)} UC</div>${cs.map(u => `<button class="uc" id="u-${u.id}" data-id="${u.id}" style="--c:${MC[u.m]}">${u.n}<small>${u.uc} UC · ${D.mods[u.m].s}</small></button>`).join("")}</div>`; }).join("");
+function render() {
+  for (const u of D.ucs) {
+    const el = document.getElementById("u-" + u.id);
+    el.classList.toggle("on", u.id === sel);
+    el.classList.toggle("dim", mod !== null && u.m !== mod);
+    el.setAttribute("aria-pressed", u.id === sel ? "true" : "false");
+  }
+  for (const b of document.querySelectorAll("#filters .chip")) b.setAttribute("aria-pressed", String((b.dataset.m === "" ? null : Number(b.dataset.m)) === mod));
+  const u = D.ucs.find(x => x.id === sel), f = D.fac.filter(p => u.k && p.u.includes(u.k));
+  $("#panel").innerHTML = `<div class="note">${u.q}.º cuatrimestre · ${D.mods[u.m].n}</div><h3>${u.n}</h3><span class="tag" style="background:${MC[u.m]};color:#fff">${u.uc} unidades crédito</span>
+  <dl><dt>Competencias que desarrolla</dt><dd><ul>${u.c.map(x => `<li>${x}</li>`).join("")}</ul></dd>
+  ${f.length ? `<dt>Docentes propuestos</dt><dd>${f.map(p => `<span class="tag">${p.n}</span>`).join("")}</dd>` : ""}</dl>`;
+}
+
+$("#diag").innerHTML = D.diag.map(x => `<li>${x}</li>`).join("");
+$("#areas").innerHTML = D.areas.map(x => `<span class="tag">${x}</span>`).join("");
+$("#ctxText").innerHTML = D.ctx.map(x => `<p>${x}</p>`).join("");
+
+const PTS = D.pts.map(p => { const q = GEO.pts.find(q => q.n === p.g); return Object.assign(p, {x: q.x, y: q.y}); });
+const CROP = [210, 25, 350, 270];
+function mapSVG(el, vb, full) {
+  const W = el.getBoundingClientRect().width || 600, k = vb[2] / W, fs = 13 * k, r = 10 * k, sw = 3 * k;
+  el.setAttribute("viewBox", vb.join(" "));
+  const g = [`<rect x="${vb[0]}" y="${vb[1]}" width="${vb[2]}" height="${vb[3]}" fill="var(--sea)"/>`];
+  for (const d of GEO.nb) g.push(`<path d="${d}" fill="var(--nb)" stroke="var(--line)" stroke-width="${k}"/>`);
+  g.push(`<path d="${GEO.ve}" fill="var(--land)" stroke="var(--mut)" stroke-width="${1.2 * k}" stroke-linejoin="round"/>`);
+  if (full) {
+    g.push(`<rect x="${CROP[0]}" y="${CROP[1]}" width="${CROP[2]}" height="${CROP[3]}" fill="none" stroke="var(--acc)" stroke-width="${1.5 * k}" stroke-dasharray="${6 * k} ${4 * k}"/>`);
+    for (const c of GEO.extra) if (c.name !== "Mar Caribe" && !PTS.some(p => p.name === c.name)) g.push(`<circle cx="${c.x}" cy="${c.y}" r="${3.5 * k}" fill="var(--mut)"/><text x="${c.x}" y="${c.y - 7 * k}" text-anchor="middle" font-size="${fs * .9}" stroke-width="${sw}" class="ref">${c.name}</text>`);
+  }
+  for (const p of PTS) {
+    if (p.host) g.push(`<circle cx="${p.x}" cy="${p.y}" r="${r + 4 * k}" fill="none" stroke="var(--acc)" stroke-width="${2.5 * k}"/>`);
+    g.push(`<circle cx="${p.x}" cy="${p.y}" r="${r}" fill="${p.host ? "var(--band)" : "#8a93ab"}"/><text class="num" x="${p.x}" y="${p.y + fs * .33}" text-anchor="middle" font-size="${fs * .85}">${p.n}</text>`);
+    const o = r + 6 * k;
+    const pos = p.d === "a" ? [p.x, p.y - o, "middle"] : p.d === "b" ? [p.x, p.y + o + fs * .75, "middle"] : p.d === "bl" ? [p.x - r * .4, p.y + o + fs * .75, "end"] : [p.x + o, p.y + fs * .33, "start"];
+    g.push(`<text x="${pos[0]}" y="${pos[1]}" text-anchor="${pos[2]}" font-size="${fs}" stroke-width="${sw}">${p.name}</text>`);
+  }
+  el.innerHTML = g.join("");
+}
+function drawMap() {
+  mapSVG(document.getElementById("vmap"), CROP, false);
+  if (!document.getElementById("mapOv").hidden) mapSVG(document.getElementById("vmapBig"), [0, 0, GEO.W, GEO.H], true);
+}
+$("#vmap").setAttribute("aria-label", "Mapa de la zona central de Venezuela con la sede de la Maestría en Bárbula, Valencia");
+$("#pins").innerHTML = PTS.map(p => `<li><b style="background:${p.host ? "var(--band)" : "#8a93ab"}">${p.n}</b><span>${p.t}</span></li>`).join("");
+const mapRO = new ResizeObserver(drawMap); mapRO.observe(document.getElementById("vmap")); mapRO.observe(document.getElementById("vmapBig"));
+function openMap() { $("#mapOv").hidden = false; document.body.style.overflow = "hidden"; drawMap(); $("#ovX").focus(); }
+function closeMap() { $("#mapOv").hidden = true; document.body.style.overflow = ""; $("#mapOpen").focus(); }
+
+$("#tl").innerHTML = D.tl.map((x, i) => `<li${i === D.tl.length - 1 ? ' class="now"' : ""}><b>${x[0]}</b>${x[1]}</li>`).join("");
+$("#mvo").innerHTML = D.mvo.map(x => `<div class="card"><h3>${x[0]}</h3><p style="margin:0;font-size:15px">${x[1]}</p></div>`).join("");
+$("#cg").textContent = D.cg;
+$("#og").textContent = D.og;
+$("#gen").innerHTML = D.gen.map(x => `<li>${x}</li>`).join("");
+$("#esp").innerHTML = D.esp.map(x => `<li>${x}</li>`).join("");
+$("#oeSum").textContent = `Ver los ${D.oe.length} objetivos específicos`;
+$("#oe").innerHTML = D.oe.map(x => `<li>${x}</li>`).join("");
+
+const tot = D.mods.reduce((a, m) => a + m.uc, 0), maxU = Math.max(...D.ucs.map(u => u.uc));
+$("#modbar").setAttribute("aria-label", D.mods.map(m => `${m.n}: ${m.uc} UC`).join(", "));
+$("#modbar").innerHTML = D.mods.map((m, i) => `<div style="width:${m.uc / tot * 100}%;background:${MC[i]}">${m.s} ${m.uc}</div>`).join("");
+$("#rows").innerHTML = [1, 2, 3, 4, 5].map(q => `<div class="row q"><span>${q}.º cuatrimestre</span><span></span><span></span></div>` + D.ucs.filter(u => u.q === q).map(u => `<div class="row"><span>${u.n}</span><div class="bar" style="width:${u.uc / maxU * 100}%;background:${MC[u.m]}"></div><b>${u.uc} UC</b></div>`).join("")).join("") + `<div class="row" style="border-top:2px solid var(--ink);padding-top:8px"><b style="text-align:left">Total</b><span></span><b>${tot} UC</b></div>`;
+$("#modt").innerHTML = `<thead><tr><th>Módulo</th><th>Unidades curriculares</th><th class="n">UC</th><th>Propósito</th></tr></thead><tbody>${D.mods.map((m, i) => `<tr><td><b style="color:${MC[i]}">■</b> <b>${m.n}</b></td><td>${D.ucs.filter(u => u.m === i).map(u => u.n).join(", ")}</td><td class="n">${m.uc}</td><td>${m.d}</td></tr>`).join("")}</tbody>`;
+$("#elect").innerHTML = D.elect.map(x => `<span class="tag">${x}</span>`).join("");
+$("#princ").innerHTML = D.princ.map(x => `<span class="tag">${x}</span>`).join("");
+$("#estr").innerHTML = D.estr.map(x => `<span class="tag">${x}</span>`).join("");
+$("#tec").innerHTML = D.tec.map(x => `<li>${x}</li>`).join("");
+$("#ins").innerHTML = D.ins.map(x => `<li>${x}</li>`).join("");
+$("#admt").innerHTML = `<thead><tr><th style="width:14em">Factor</th><th>Propuesta del documento</th></tr></thead><tbody>${D.adm.map(r => `<tr><td><b>${r[0]}</b></td><td>${r[1]}</td></tr>`).join("")}</tbody>`;
+$("#sedec").innerHTML = D.sede.map(x => `<div class="card"><h3>${x[0]}</h3><ul class="comp" style="padding-left:20px;font-size:15px;margin:0">${x[1].map(y => `<li>${y}</li>`).join("")}</ul></div>`).join("");
+$("#reg").innerHTML = `<thead><tr><th style="width:14em">Opción</th><th>Horario</th><th>Para quién</th></tr></thead><tbody>${D.reg.map(r => `<tr><td><b>${r[0]}</b></td><td>${r[1]}</td><td>${r[2]}</td></tr>`).join("")}</tbody>`;
+$("#ping").innerHTML = D.ping.map(x => `<li>${x}</li>`).join("");
+$("#carr").innerHTML = D.carr.map(x => `<span class="tag">${x}</span>`).join("");
+$("#apSteps").innerHTML = D.ap.map(s => `<li><div><b>${s[0]}</b><span>${s[1]}</span></div></li>`).join("");
+$("#docs").innerHTML = D.docs.map(x => `<li>${x}</li>`).join("");
+$("#crit").innerHTML = D.crit.map(x => `<li>${x}</li>`).join("");
+$("#req").innerHTML = D.req.map(x => `<div class="card"><h3>${x[0]}</h3><ul class="comp" style="padding-left:20px;font-size:15px;margin:0">${x[1].map(y => `<li>${y}</li>`).join("")}</ul></div>`).join("");
+$("#lin").innerHTML = D.lin.map((l, i) => `<div class="card" style="border-top:4px solid ${MC[i % 4]}"><h3>${l.n}</h3><div class="r">Responsable: ${l.r}</div><dl>${l.t ? `<dt>Temáticas</dt><dd>${l.t}</dd>` : ""}${l.s ? `<dt>Sub-temáticas</dt><dd>${l.s}</dd>` : ""}${l.p ? `<dt>Proyectos</dt><dd>${l.p}</dd>` : ""}</dl></div>`).join("");
+$("#teg").innerHTML = D.teg.map(x => `<li>${x}</li>`).join("");
+$("#docH").textContent = `${D.fac.length} docentes en la sede Bárbula, con ${D.fac.filter(p => p.g.some(g => g.startsWith("Doctor"))).length} doctores`;
+const DK = D.ucs.filter(u => u.k).map(u => [u.k, u.n]);
+let dk = null;
+$("#dfil").innerHTML = `<button class="chip" data-k="" aria-pressed="true">Todas</button>` + DK.map(k => `<button class="chip" data-k="${k[0]}" aria-pressed="false">${k[1]}</button>`).join("");
+function docs() {
+  const list = D.fac.filter(p => !dk || p.u.includes(dk));
+  for (const b of document.querySelectorAll("#dfil .chip")) b.setAttribute("aria-pressed", String((b.dataset.k || null) === dk));
+  $("#doct").innerHTML = `<thead><tr><th>Docente</th><th>Grado y mérito académico</th><th>Unidades curriculares</th><th class="n">Horas/sem.</th><th>Actividades</th></tr></thead><tbody>${list.map(p => `<tr><td><b>${p.n}</b></td><td>${p.g.join("; ")}</td><td>${p.u}</td><td class="n">${p.h ?? ""}</td><td>${p.a}</td></tr>`).join("")}</tbody>`;
+}
+$("#road").innerHTML = D.road.map((p, i) => `<div class="ph${i === D.road.length - 1 ? " now" : ""}"><b>${p[0]}</b><div class="d">${p[1]}</div><ul>${p[2].map(x => `<li>${x}</li>`).join("")}</ul></div>`).join("");
+$("#eco").innerHTML = D.eco.map(x => `<div class="card"><h3>${x[0]}</h3><ul class="comp" style="padding-left:20px;font-size:15px;margin:0">${x[1].map(y => `<li>${y}</li>`).join("")}</ul></div>`).join("");
+$("#obs").innerHTML = D.obs.map(x => `<li>${x}</li>`).join("");
+$("#cred").innerHTML = D.cred;
+for (const s of document.querySelectorAll("section.band")) { const a = document.createElement("a"); a.className = "totop"; a.href = "#top"; a.textContent = "↑ Volver arriba"; s.querySelector(".wrap").appendChild(a); }
+
+document.addEventListener("click", e => {
+  if (e.target.closest("#mapOpen") || e.target.closest("#mapFig")) { openMap(); return; }
+  if (e.target.closest("#ovX")) { closeMap(); return; }
+  const u = e.target.closest(".uc");
+  if (u) { sel = u.dataset.id; render(); return; }
+  const c = e.target.closest("#filters .chip");
+  if (c) { mod = c.dataset.m === "" ? null : Number(c.dataset.m); const f = mod !== null && D.ucs.find(x => x.m === mod); if (f) sel = f.id; render(); return; }
+  const k = e.target.closest("#dfil .chip");
+  if (k) { dk = k.dataset.k || null; docs(); }
+});
+document.addEventListener("keydown", e => { if (e.key === "Escape" && !$("#mapOv").hidden) closeMap(); });
+render(); docs(); drawMap();
+}
+</script>
+</body>
+</html>
