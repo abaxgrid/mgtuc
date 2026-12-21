@@ -180,7 +180,7 @@ nav.tabsnav{background:var(--bg);border-bottom:1px solid var(--line);padding:8px
 .subtabs a:hover,.subtabs a:focus-visible,.subtabs a.on{background:var(--tint);color:var(--ink);outline:none}
 @media(min-width:900px){nav.tabsnav{position:sticky;top:0}}
 @media(max-width:640px){.tabs button{font-size:14px;padding:7px 9px}.subtabs a{font-size:13px;padding:4px 8px}}
-section.band{scroll-margin-top:110px}
+section.band,#investigadores{scroll-margin-top:110px}
 .invg{align-items:start;display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
 .inv{border:1px solid var(--line);border-radius:12px;padding:14px;background:var(--bg)}
 .inv .hd{display:flex;gap:12px;align-items:center}
@@ -767,7 +767,8 @@ $("#normt").innerHTML = `<thead><tr><th>Tema</th><th>Artículos</th><th>Qué exi
 
 // ---- Pestañas y subpestañas
 const TABS = [
- ["Propuesta", [["ruta","Ruta de tres niveles"],["maestria","Maestría"],["doctorado","Doctorado"],["modalidades","Modalidades"],["cidtct","CIDTCT"],["investigadores","Investigadores"]]],
+ ["Propuesta", [["ruta","Ruta de tres niveles"],["maestria","Maestría"],["doctorado","Doctorado"],["modalidades","Modalidades"]]],
+ ["CIDTCT", [["cidtct","Conexión con la ruta"],["investigadores","Investigadores"]]],
  ["Especialización vigente", [["baseline","Presentación"],["malla","Malla curricular"],["creditos","Créditos"],["competencias","Competencias"],["pedagogia","Pedagogía"],["egreso","Egreso"],["investigacion","Investigación"],["docentes","Docentes"]]],
  ["Contexto", [["porque","Por qué ahora"],["contexto","Contexto y mapa"],["antecedentes","Antecedentes"],["sede","Sede"],["participantes","Participantes"]]],
  ["Admisión y gestión", [["postulacion","Postulación"],["administracion","Administración"],["cronograma","Cronograma"],["economico","Estudio económico"]]],
