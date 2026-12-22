@@ -1075,7 +1075,7 @@ async function lookupRev(sample, fuente, issn) {
       const loose = files.length - mine.length;
       const before = Object.fromEntries(NAMES.map(n => [n, level(n).lv]));
       const ids = new Set(mine.map(f => f.id));
-      const todo = mine.filter(f => !docs[f.id] || docs[f.id].mod !== f.modifiedTime || docs[f.id].inv !== BYF[f.parentId]);
+      const todo = mine.filter(f => !docs[f.id] || docs[f.id].mod !== f.modifiedTime || docs[f.id].inv !== BYF[f.parentId] || (docs[f.id].revista === undefined && /art[ií]culo/i.test(docs[f.id].tipo_obra || "")));
       const back = mine.filter(f => docs[f.id] && docs[f.id].estado === "Eliminado" && !todo.includes(f));
       const gone = Object.values(docs).filter(d => d.estado !== "Eliminado" && !ids.has(d.id));
       const active = Object.values(docs).filter(d => d.estado !== "Eliminado").length;
