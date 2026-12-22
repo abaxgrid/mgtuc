@@ -446,7 +446,7 @@ section.band,#investigadores,#nombres{scroll-margin-top:110px}
     <p>Cada investigador tiene una carpeta en Google Drive donde sube sus publicaciones, títulos de grado y constancias de proyectos financiados. Al compilar, la página lee cada documento nuevo, Claude lo clasifica con el baremo del art. 196 del Estatuto Docente UC y la página aplica los requisitos del art. 41 del Reglamento CDCH para concluir la categoría que respalda la evidencia.</p>
     <div class="g3" style="margin:14px 0">
       <div class="card"><b style="color:var(--acc)">1</b><h3 style="margin-top:4px">Subir</h3><p style="font-size:15px;margin:6px 0 0">Un PDF o Word por obra, más el título de grado más alto y, si aplica, la constancia del proyecto financiado. Sin subcarpetas.</p></div>
-      <div class="card"><b style="color:var(--acc)">2</b><h3 style="margin-top:4px">Compilar</h3><p style="font-size:15px;margin:6px 0 0">El coordinador pulsa «Compilar» con su Google Drive conectado. Solo se analizan los documentos nuevos o modificados.</p></div>
+      <div class="card"><b style="color:var(--acc)">2</b><h3 style="margin-top:4px">Compilar</h3><p style="font-size:15px;margin:6px 0 0">El coordinador pulsa «Compilar» con su Google Drive conectado. Solo se analizan los documentos nuevos o modificados; los que se eliminen de Drive quedan en el historial y dejan de contar.</p></div>
       <div class="card"><b style="color:var(--acc)">3</b><h3 style="margin-top:4px">Revisar</h3><p style="font-size:15px;margin:6px 0 0">El resultado queda guardado y lo ve cualquiera que abra la página. La clasificación es preliminar: la valida el CDCH.</p></div>
     </div>
     <div class="card" style="margin:14px 0">
@@ -971,10 +971,10 @@ const href = u => /^https:\/\//.test(u || "") ? esc(u) : "#";
 const Y = new Date().getFullYear();
 const GR = {"Doctorado": 4, "Maestría": 3, "Especialización": 2, "Pregrado": 1};
 $("#xRoot").href = "https://drive.google.com/drive/folders/" + X.root;
-let docs = {}, meta = null, xf = "";
+let docs = {}, meta = null, xf = "", lvs = {};
 const TAG = t => `<span class="tag" style="${t === "A" ? "background:var(--m3);color:#fff" : t === "B" ? "background:#c98a00;color:#fff" : t === "C" ? "background:var(--m2,#3b6fb6);color:#fff" : "background:var(--mut);color:#fff"}">${esc(t)}</span>`;
 function level(n) {
-  const ds = Object.values(docs).filter(d => d.inv === n);
+  const ds = Object.values(docs).filter(d => d.inv === n && d.estado !== "Eliminado");
   const pubs = ds.filter(d => ["A", "B", "C"].includes(d.tipo_cdch));
   const g = Math.max(0, ...ds.map(d => GR[d.grado] || 0));
   const proj = ds.some(d => d.proyecto_financiado);
@@ -987,16 +987,16 @@ function level(n) {
   else if (g >= 2 && p3.length >= 1) { lv = "Titular Nivel I"; falta = g >= 3 ? `Nivel II: ${3 - p3.length} publicaciones más en 3 años` : "Nivel II: maestría y tres publicaciones en 3 años"; }
   else { lv = ds.length ? "Sin categoría con esta evidencia" : "Sin documentos"; falta = g < 2 ? (ds.length ? "Acreditar grado de especialización o superior y una publicación tipo C o superior en 3 años" : "Subir publicaciones y título de grado") : "Una publicación tipo C o superior en los últimos 3 años"; }
   if (lv.startsWith("Sin") && ds.some(d => d.doctorando)) lv += " · revisar Novel";
-  return {n, ds: ds.length, pubs: pubs.length, a: pubs.filter(d => d.tipo_cdch === "A").length, b: pubs.filter(d => d.tipo_cdch === "B").length, c: pubs.filter(d => d.tipo_cdch === "C").length, g: Object.keys(GR).find(k => GR[k] === g) || "No acreditado", lv, falta};
+  return {n, del: Object.values(docs).filter(d => d.inv === n && d.estado === "Eliminado").length, ds: ds.length, pubs: pubs.length, a: pubs.filter(d => d.tipo_cdch === "A").length, b: pubs.filter(d => d.tipo_cdch === "B").length, c: pubs.filter(d => d.tipo_cdch === "C").length, g: Object.keys(GR).find(k => GR[k] === g) || "No acreditado", lv, falta};
 }
 function render() {
   const rows = NAMES.map(level);
   const cnt = k => rows.filter(r => r.lv.startsWith(k)).length;
   $("#xFig").innerHTML = [["Titular Nivel IV", "Nivel IV"], ["Titular Nivel III", "Nivel III"], ["Titular Nivel II", "Nivel II"], ["Titular Nivel I", "Nivel I"]].map(x => `<div><b>${cnt(x[0])}</b><span>${x[1]}</span></div>`).join("") + `<div><b>${rows.filter(r => r.ds).length} de ${rows.length}</b><span>con documentos</span></div>`;
-  $("#xT").innerHTML = `<thead><tr><th>Investigador</th><th>Carpeta</th><th>Documentos</th><th>Publicaciones A / B / C</th><th>Grado acreditado</th><th>Categoría que respalda</th><th>Qué falta</th></tr></thead><tbody>${rows.map(r => `<tr><td><b>${esc(r.n)}</b></td><td><a target="_blank" rel="noopener" href="https://drive.google.com/drive/folders/${X.f[r.n]}">Abrir</a></td><td>${r.ds}</td><td>${r.a} / ${r.b} / ${r.c}</td><td>${esc(r.g)}</td><td><b>${esc(r.lv)}</b></td><td>${esc(r.falta)}</td></tr>`).join("")}</tbody>`;
-  $("#xF").innerHTML = [["", "Todos"], ...NAMES.filter(n => Object.values(docs).some(d => d.inv === n)).map(n => [n, n])].map(b => `<button class="chip" data-x="${esc(b[0])}" aria-pressed="${b[0] === xf}">${esc(b[1])}</button>`).join("");
-  const list = Object.values(docs).filter(d => !xf || d.inv === xf).sort((p, q) => (p.inv || "").localeCompare(q.inv || "") || (q.anio || 0) - (p.anio || 0));
-  $("#xD").innerHTML = list.length ? `<thead><tr><th>Investigador</th><th>Documento</th><th>Tipo de obra</th><th>Año</th><th>Baremo</th><th>Fundamento</th><th>Por confirmar</th></tr></thead><tbody>${list.map(d => `<tr><td>${esc(d.inv)}</td><td><b>${esc(d.titulo || d.archivo)}</b><div style="font-size:13px;color:var(--mut);margin-top:3px"><a target="_blank" rel="noopener" href="${href(d.url)}">${esc(d.archivo)}</a>${d.fuente ? " · " + esc(d.fuente) : ""}</div></td><td>${esc(d.tipo_obra)}${d.grado ? " (" + esc(d.grado) + ")" : ""}</td><td>${esc(d.anio || "—")}</td><td>${TAG(d.tipo_cdch || "—")}</td><td>${esc(d.fundamento)}</td><td>${esc(d.por_confirmar || "—")}</td></tr>`).join("")}</tbody>` : `<tbody><tr><td>Aún no hay documentos analizados.</td></tr></tbody>`;
+  $("#xT").innerHTML = `<thead><tr><th>Investigador</th><th>Carpeta</th><th>Documentos</th><th>Publicaciones A / B / C</th><th>Grado acreditado</th><th>Categoría que respalda</th><th>Qué falta</th></tr></thead><tbody>${rows.map(r => `<tr><td><b>${esc(r.n)}</b></td><td><a target="_blank" rel="noopener" href="https://drive.google.com/drive/folders/${X.f[r.n]}">Abrir</a></td><td>${r.ds}</td><td>${r.a} / ${r.b} / ${r.c}</td><td>${esc(r.g)}</td><td><b>${esc(r.lv)}</b>${(() => { const s = lvs[X.f[r.n]]; return s && s.prev && s.prev !== s.lv ? `<div style="font-size:13px;color:var(--acc);margin-top:3px">Antes: ${esc(s.prev)} (cambió el ${new Date(s.at).toLocaleDateString("es-VE")})</div>` : ""; })()}${r.del ? `<div style="font-size:13px;color:var(--mut);margin-top:3px">${r.del} documento${r.del > 1 ? "s" : ""} eliminado${r.del > 1 ? "s" : ""} de Drive</div>` : ""}</td><td>${esc(r.falta)}</td></tr>`).join("")}</tbody>`;
+  $("#xF").innerHTML = [["", "Todos"], ...(Object.values(docs).some(d => d.estado === "Eliminado") ? [["__del", "Eliminados de Drive"]] : []), ...NAMES.filter(n => Object.values(docs).some(d => d.inv === n)).map(n => [n, n])].map(b => `<button class="chip" data-x="${esc(b[0])}" aria-pressed="${b[0] === xf}">${esc(b[1])}</button>`).join("");
+  const list = Object.values(docs).filter(d => xf === "__del" ? d.estado === "Eliminado" : (!xf || d.inv === xf)).sort((p, q) => (p.inv || "").localeCompare(q.inv || "") || (q.anio || 0) - (p.anio || 0));
+  $("#xD").innerHTML = list.length ? `<thead><tr><th>Investigador</th><th>Documento</th><th>Tipo de obra</th><th>Año</th><th>Baremo</th><th>Fundamento</th><th>Por confirmar</th></tr></thead><tbody>${list.map(d => `<tr><td>${esc(d.inv)}</td><td><b>${esc(d.titulo || d.archivo)}</b><div style="font-size:13px;color:var(--mut);margin-top:3px"><a target="_blank" rel="noopener" href="${href(d.url)}">${esc(d.archivo)}</a>${d.fuente ? " · " + esc(d.fuente) : ""}</div></td><td>${esc(d.tipo_obra)}${d.grado ? " (" + esc(d.grado) + ")" : ""}</td><td>${esc(d.anio || "—")}</td><td>${d.estado === "Eliminado" ? `<span class="tag" style="background:var(--acc);color:#fff">Eliminado de Drive</span><div style="font-size:13px;color:var(--mut);margin-top:3px">${new Date(d.eliminado_at).toLocaleDateString("es-VE")}; no cuenta para la categoría. Era ${esc(d.tipo_cdch || "—")}</div>` : TAG(d.tipo_cdch || "—")}</td><td>${esc(d.fundamento)}</td><td>${esc(d.por_confirmar || "—")}</td></tr>`).join("")}</tbody>` : `<tbody><tr><td>Aún no hay documentos analizados.</td></tr></tbody>`;
   if (meta && meta.at) $("#xLast").textContent = `Última compilación: ${new Date(meta.at).toLocaleString("es-VE")} (${meta.n} documentos).`;
 }
 $("#xF").addEventListener("click", e => { const b = e.target.closest("[data-x]"); if (!b) return; xf = b.dataset.x; render(); });
@@ -1013,6 +1013,7 @@ async function classify(sample, inv, f, text) {
   if (db) {
     const t = setTimeout(() => { if (stat.textContent === "Cargando…") stat.textContent = "No se pudieron cargar los resultados guardados."; }, 10000);
     db.collection("exp_docs").onSnapshot(s => { clearTimeout(t); docs = {}; s.docs.forEach(d => { const v = d.data(); docs[v.id] = v; }); render(); if (stat.textContent === "Cargando…") stat.textContent = mcp && sample ? "Listo para compilar." : "Resultados guardados. Para compilar hace falta Google Drive conectado y permiso para usar Claude."; }, () => { clearTimeout(t); stat.textContent = "No se pudieron cargar los resultados guardados."; });
+    db.collection("exp_lv").onSnapshot(s => { lvs = {}; s.docs.forEach(d => { const v = d.data(); lvs[v.f] = v; }); render(); }, () => {});
     db.doc("exp_meta/last").onSnapshot(s => { meta = s.exists ? s.data() : null; render(); }, () => {});
   } else stat.textContent = "Inicia sesión en Claude para ver los resultados guardados.";
   if (!mcp || !sample || !db) return;
@@ -1029,9 +1030,15 @@ async function classify(sample, inv, f, text) {
       } while (token);
       const mine = files.filter(f => BYF[f.parentId]);
       const loose = files.length - mine.length;
-      const todo = mine.filter(f => !docs[f.id] || docs[f.id].mod !== f.modifiedTime);
-      const gone = Object.keys(docs).filter(id => !mine.some(f => f.id === id));
-      for (const id of gone) await db.doc("exp_docs/" + id).delete();
+      const before = Object.fromEntries(NAMES.map(n => [n, level(n).lv]));
+      const ids = new Set(mine.map(f => f.id));
+      const todo = mine.filter(f => !docs[f.id] || docs[f.id].mod !== f.modifiedTime || docs[f.id].inv !== BYF[f.parentId]);
+      const back = mine.filter(f => docs[f.id] && docs[f.id].estado === "Eliminado" && !todo.includes(f));
+      const gone = Object.values(docs).filter(d => d.estado !== "Eliminado" && !ids.has(d.id));
+      const active = Object.values(docs).filter(d => d.estado !== "Eliminado").length;
+      if (gone.length && gone.length >= Math.max(3, active / 2) && !window.confirm(`Drive ya no muestra ${gone.length} de los ${active} documentos analizados. Si fueron eliminados, se marcarán como eliminados y dejarán de contar para la categoría. ¿Continuar?`)) { stat.textContent = "Compilación cancelada; no se marcó ningún documento como eliminado."; btn.disabled = false; return; }
+      for (const d of gone) await db.doc("exp_docs/" + d.id).set({...d, estado: "Eliminado", eliminado_at: Date.now()});
+      for (const f of back) await db.doc("exp_docs/" + f.id).set({...docs[f.id], estado: "Activo", eliminado_at: null});
       let i = 0, fails = 0, empty = 0;
       for (const f of todo) {
         i++; const inv = BYF[f.parentId];
@@ -1041,7 +1048,7 @@ async function classify(sample, inv, f, text) {
           const text = (r.payload && r.payload.fileContent) || "";
           if (!text.trim()) { empty++; continue; }
           const v = await classify(sample, inv, f, text);
-          const rec = {id: f.id, inv, archivo: f.title, url: f.viewUrl, mod: f.modifiedTime, titulo: String(v.titulo || ""), tipo_obra: String(v.tipo_obra || ""), anio: Number(v.anio) || null, fuente: String(v.fuente || ""), tipo_cdch: v.es_autor === false ? "No computable" : String(v.tipo_cdch || "Indeterminado"), grado: v.grado || null, doctorando: !!v.doctorando, proyecto_financiado: !!v.proyecto_financiado, fundamento: String(v.fundamento || ""), por_confirmar: String(v.por_confirmar || ""), at: Date.now()};
+          const rec = {id: f.id, estado: "Activo", eliminado_at: null, inv, archivo: f.title, url: f.viewUrl, mod: f.modifiedTime, titulo: String(v.titulo || ""), tipo_obra: String(v.tipo_obra || ""), anio: Number(v.anio) || null, fuente: String(v.fuente || ""), tipo_cdch: v.es_autor === false ? "No computable" : String(v.tipo_cdch || "Indeterminado"), grado: v.grado || null, doctorando: !!v.doctorando, proyecto_financiado: !!v.proyecto_financiado, fundamento: String(v.fundamento || ""), por_confirmar: String(v.por_confirmar || ""), at: Date.now()};
           await db.doc("exp_docs/" + f.id).set(rec);
         } catch (e) {
           fails++;
@@ -1049,8 +1056,11 @@ async function classify(sample, inv, f, text) {
           if (e && e.code === "not_granted") { stat.textContent = "Sin permiso para usar Claude o Google Drive en esta página."; break; }
         }
       }
-      await db.doc("exp_meta/last").set({at: Date.now(), n: mine.length});
-      if (!/límite|permiso/.test(stat.textContent)) stat.textContent = `Listo: ${todo.length - fails - empty} documentos analizados, ${mine.length - todo.length} sin cambios${empty ? `, ${empty} sin texto legible (si se subió hace poco, Drive aún lo está procesando; compila de nuevo en unos minutos)` : ""}${fails ? `, ${fails} con error` : ""}${loose ? `, ${loose} fuera de las carpetas de investigador (en subcarpetas o en la raíz) sin analizar` : ""}.`;
+      await new Promise(r => setTimeout(r, 1500));
+      let changed = 0;
+      for (const n of NAMES) { const now = level(n).lv, s = lvs[X.f[n]], prev = s ? s.lv : before[n]; if (s && s.lv === now) continue; if (prev !== now) changed++; await db.doc("exp_lv/" + X.f[n]).set({f: X.f[n], n, lv: now, prev, at: Date.now()}); }
+      await db.doc("exp_meta/last").set({at: Date.now(), n: mine.length, del: gone.length, back: back.length, changed});
+      if (!/límite|permiso/.test(stat.textContent)) stat.textContent = `Listo: ${todo.length - fails - empty} documentos analizados, ${mine.length - todo.length} sin cambios${gone.length ? `, ${gone.length} eliminados de Drive (se conservan en el historial y ya no cuentan)` : ""}${back.length ? `, ${back.length} restaurados` : ""}${changed ? `, ${changed} investigador${changed > 1 ? "es cambiaron" : " cambió"} de categoría` : ""}${empty ? `, ${empty} sin texto legible (si se subió hace poco, Drive aún lo está procesando; compila de nuevo en unos minutos)` : ""}${fails ? `, ${fails} con error` : ""}${loose ? `, ${loose} fuera de las carpetas de investigador (en subcarpetas o en la raíz) sin analizar` : ""}.`;
     } catch (e) {
       stat.textContent = "No se pudo leer Google Drive: " + ((e && e.message) || "error desconocido") + ".";
     }
